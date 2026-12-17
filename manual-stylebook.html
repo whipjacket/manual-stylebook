@@ -1,0 +1,4182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src blob:; frame-src blob:; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>US English Manual Stylebook</title>
+  <script>
+    try {
+      var theme = localStorage.getItem("us-manual-stylebook-theme");
+      if (theme === "light" || theme === "dark" || theme === "system") {
+        document.documentElement.setAttribute("data-theme", theme);
+      }
+    } catch (error) {}
+  </script>
+  <style>
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f0e8;
+  --surface: #fffdf8;
+  --ink: #1c1915;
+  --muted: #3f3933;
+  --line: #6e675c;
+  --accent: #143d2c;
+  --on-accent: #ffffff;
+  --accent-soft: #e5f0ea;
+  --link: #0f5132;
+  --focus: #1c1915;
+  --danger: #8d1d1d;
+  --warn-bg: #fff4d8;
+  --warn-ink: #3d2910;
+  --warn-line: #8a5a12;
+  --example-bg: #f8efd4;
+  --example-ink: #5c3d08;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171614;
+  --surface: #242220;
+  --ink: #f6f1e7;
+  --muted: #ddd4c6;
+  --line: #b7ad9f;
+  --accent: #9fe0c2;
+  --on-accent: #10241a;
+  --accent-soft: #1d3329;
+  --link: #c9f3de;
+  --focus: #f6f1e7;
+  --danger: #ffb4b0;
+  --warn-bg: #3a2e18;
+  --warn-ink: #ffe7b8;
+  --warn-line: #e6c27a;
+  --example-bg: #3a311c;
+  --example-ink: #ffe7b8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --bg: #171614;
+    --surface: #242220;
+    --ink: #f6f1e7;
+    --muted: #ddd4c6;
+    --line: #b7ad9f;
+    --accent: #9fe0c2;
+    --on-accent: #10241a;
+    --accent-soft: #1d3329;
+    --link: #c9f3de;
+    --focus: #f6f1e7;
+    --danger: #ffb4b0;
+    --warn-bg: #3a2e18;
+    --warn-ink: #ffe7b8;
+    --warn-line: #e6c27a;
+    --example-bg: #3a311c;
+    --example-ink: #ffe7b8;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", "Liberation Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Micro Hei", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration-thickness: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.5rem 0.75rem;
+  z-index: 20;
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+header {
+  background: var(--surface);
+  border-bottom: 2px solid var(--line);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.product {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.tagline,
+#save-status,
+#progress-text {
+  margin: 0.15rem 0 0;
+}
+
+.tagline,
+#save-status,
+.hint,
+.step-status,
+footer,
+figcaption {
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.theme {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-weight: 600;
+}
+
+.shell {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  padding: 1.25rem;
+}
+
+.shell.with-pdf {
+  width: min(100%, 100rem);
+  grid-template-columns: 13.5rem minmax(0, 1fr) minmax(18rem, 28rem);
+}
+
+nav ol {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+nav button {
+  width: 100%;
+  text-align: start;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.55rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+nav button[aria-current="step"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.step-num {
+  grid-row: 1 / span 2;
+  font-weight: 700;
+}
+
+.step-name {
+  font-weight: 700;
+}
+
+main {
+  max-width: 46rem;
+  min-width: 0;
+}
+
+main:focus {
+  outline: none;
+}
+
+main:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  line-height: 1.25;
+  margin: 0 0 0.6rem;
+  scroll-margin-top: 1rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 1.4rem 0 0.4rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 1rem 0 0.35rem;
+}
+
+p {
+  margin: 0.5rem 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-block: 0.9rem;
+}
+
+.field > label,
+fieldset legend {
+  font-weight: 700;
+}
+
+.hint {
+  font-weight: 400;
+  margin: 0;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="date"],
+textarea,
+select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 0.3rem;
+  padding: 0.45rem 0.55rem;
+  width: 100%;
+  max-width: 40rem;
+}
+
+textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.theme select {
+  width: auto;
+  max-width: 16rem;
+}
+
+button {
+  font: inherit;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--accent);
+  border-radius: 0.3rem;
+  padding: 0.45rem 0.85rem;
+  min-height: 2.75rem;
+}
+
+button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+button.danger {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: var(--danger);
+  font-weight: 700;
+}
+
+button:hover {
+  filter: brightness(0.97);
+}
+
+fieldset {
+  border: 2px solid var(--line);
+  border-radius: 0.4rem;
+  margin: 1rem 0;
+  padding: 0.8rem 1rem 1rem;
+  min-inline-size: 0;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.choice,
+.check {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  font-weight: 400;
+}
+
+.check.confirm {
+  margin-top: 1.2rem;
+  font-weight: 700;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.2rem;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.banner {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 2px solid var(--warn-line);
+  border-radius: 0.35rem;
+  padding: 0.75rem 0.9rem;
+  margin: 0.8rem 0;
+}
+
+.banner p {
+  margin: 0;
+}
+
+.standards {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: 0.35rem 0.8rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.standards dt {
+  font-weight: 700;
+}
+
+.standards dd {
+  margin: 0;
+}
+
+.signals {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.signal {
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--ink);
+}
+
+.signal strong {
+  display: block;
+  letter-spacing: 0.04em;
+}
+
+.signal.danger {
+  background: #b42318;
+  color: #ffffff;
+  border-color: #7f120c;
+}
+
+.signal.warning {
+  background: #ffb000;
+  color: #1c1915;
+  border-color: #8a5a00;
+}
+
+.signal.caution {
+  background: #ffe14a;
+  color: #1c1915;
+  border-color: #8a6a00;
+}
+
+.signal.notice {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.card {
+  background: var(--surface);
+  margin-block: 0.8rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 2px solid var(--line);
+  margin: 0.6rem 0 1rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+caption {
+  text-align: start;
+  font-weight: 700;
+  padding: 0.5rem;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.45rem;
+  vertical-align: top;
+  text-align: start;
+}
+
+th {
+  background: var(--accent-soft);
+}
+
+.table-scroll input,
+.table-scroll textarea {
+  max-width: none;
+  min-width: 9rem;
+}
+
+td textarea {
+  min-height: 5.5rem;
+}
+
+tr.example {
+  background: var(--example-bg);
+}
+
+.badge {
+  display: inline-block;
+  border: 2px solid var(--example-ink);
+  color: var(--example-ink);
+  padding: 0.05rem 0.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.step-nav,
+.export-bar,
+.dialog-actions,
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.step-nav {
+  justify-content: space-between;
+  margin-top: 1.4rem;
+}
+
+.file-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  border: 2px dashed var(--line);
+  padding: 0.9rem;
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.checklist {
+  padding-left: 1.2rem;
+}
+
+.checklist li {
+  margin: 0.35rem 0;
+}
+
+.check-word {
+  font-weight: 700;
+}
+
+.summary dt {
+  font-weight: 700;
+  margin-top: 0.45rem;
+}
+
+.summary dd {
+  margin: 0;
+}
+
+#pdf-panel {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  padding: 0.75rem;
+  min-width: 0;
+  position: sticky;
+  top: 0.75rem;
+}
+
+.panel-bar,
+.panel-switch {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#pdf-panel h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+#pdf-panel iframe {
+  width: 100%;
+  height: 70vh;
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+pre.extract {
+  white-space: pre-wrap;
+  max-height: 50vh;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  padding: 0.75rem;
+}
+
+figure {
+  margin: 0.8rem 0;
+}
+
+pre {
+  white-space: pre-wrap;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  padding: 0.7rem 0.8rem;
+  overflow: auto;
+}
+
+mark {
+  background: #ffe14a;
+  color: #1c1915;
+}
+
+#search-results ul {
+  padding-left: 1.2rem;
+}
+
+dialog {
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  max-width: min(32rem, calc(100vw - 2rem));
+  padding: 1.1rem 1.2rem;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#confirm-body {
+  white-space: pre-line;
+}
+
+footer {
+  padding: 0.8rem 1.25rem 1.2rem;
+  border-top: 2px solid var(--line);
+}
+
+footer p {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+}
+
+@media (max-width: 1100px) {
+  .shell.with-pdf {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+  }
+
+  #pdf-panel {
+    grid-column: 1 / -1;
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell,
+  .shell.with-pdf {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .standards {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  button,
+  input,
+  select,
+  textarea,
+  .banner,
+  .signal,
+  nav button,
+  #pdf-panel {
+    border: 1px solid ButtonText;
+  }
+
+  button:hover {
+    filter: none;
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the current step</a>
+  <noscript>
+    <p class="banner">This page needs JavaScript. It still does not use the network. Turn JavaScript on for this file, then open it again.</p>
+  </noscript>
+  <header>
+    <div class="brand">
+      <p class="product">US English Manual Stylebook</p>
+      <p class="tagline">Offline guide for Chinese manuals of industrial recycling machines.</p>
+      <p id="save-status" role="status">Not saved yet.</p>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="primary" data-action="show-pdf">Show source PDF</button>
+      <button type="button" data-action="export-json">Export project file</button>
+      <button type="button" data-action="import">Import project file</button>
+      <label class="theme" for="theme-choice">Theme
+        <select id="theme-choice">
+          <option value="system">Match this computer</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <div class="shell" id="shell">
+    <nav aria-label="Steps">
+      <p id="progress-text">Filled 0 of 8</p>
+      <ol id="step-list"></ol>
+    </nav>
+    <main id="main" tabindex="-1">
+      <div id="step-body">
+        <h1 id="step-title">Source PDF</h1>
+        <p>Loading the saved project…</p>
+      </div>
+    </main>
+    <aside id="pdf-panel" hidden aria-labelledby="pdf-panel-title">
+      <div class="panel-bar">
+        <h2 id="pdf-panel-title">Source PDF</h2>
+        <button type="button" data-action="close-pdf">Close</button>
+      </div>
+      <p id="pdf-panel-file"></p>
+      <div class="panel-switch">
+        <button type="button" id="show-pdf-view" data-action="pdf-tab" data-tab="view" aria-pressed="true">PDF</button>
+        <button type="button" id="show-text-view" data-action="pdf-tab" data-tab="text" aria-pressed="false">Extracted text</button>
+      </div>
+      <div id="panel-view"></div>
+      <div id="panel-text" hidden>
+        <search>
+          <form id="text-search-form">
+            <div class="field">
+              <label for="text-query">Find in the extracted text</label>
+              <input id="text-query" type="search" name="q">
+            </div>
+            <button type="submit">Find</button>
+          </form>
+        </search>
+        <div id="search-results" aria-live="polite"></div>
+        <div id="extract-pre-host"></div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    <p>Offline. This page does not send anything over the network. Work is saved in this browser. Export a project file before you move this HTML file to another folder or another laptop.</p>
+  </footer>
+  <dialog id="confirm-dialog" closedby="any" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Confirm</h2>
+      <p id="confirm-body"></p>
+      <div class="dialog-actions">
+        <button value="cancel">Cancel</button>
+        <button id="confirm-ok" class="primary" value="confirm">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+  <input id="import-input" class="visually-hidden" type="file" accept="application/json,.json">
+  <script>
+/* PDF_EXTRACTOR_START */
+/* Local PDF text extractor. No network. No worker. No eval of PDF content.
+   Supports classic xref tables, xref streams, object streams, FlateDecode,
+   ASCII85, ASCIIHex, RunLength, PNG/TIFF predictors, and ToUnicode CMaps. */
+"use strict";
+
+class PdfReadError extends Error {
+  constructor(message, code) {
+    super(message);
+    this.name = "PdfReadError";
+    this.code = code || "pdf";
+  }
+}
+
+const WIN_DECODER = new TextDecoder("windows-1252");
+
+function bytesToBinaryString(bytes) {
+  let out = "";
+  const size = 32768;
+  for (let i = 0; i < bytes.length; i += size) {
+    out += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(bytes.length, i + size)));
+  }
+  return out;
+}
+
+function hexToBytes(hex) {
+  let h = String(hex).replace(/\s+/g, "").toUpperCase();
+  if (h.length % 2) h = "0" + h;
+  const out = new Uint8Array(h.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(h.slice(i * 2, i * 2 + 2), 16);
+  return out;
+}
+
+function bytesToHex(bytes) {
+  let s = "";
+  for (let i = 0; i < bytes.length; i++) s += bytes[i].toString(16).padStart(2, "0").toUpperCase();
+  return s;
+}
+
+function utf16FromBytes(bytes) {
+  let s = "";
+  const even = bytes.length - (bytes.length % 2);
+  for (let i = 0; i < even; i += 2) s += String.fromCharCode((bytes[i] << 8) | bytes[i + 1]);
+  return s;
+}
+
+function normHex(hex) {
+  let h = String(hex).replace(/\s+/g, "").toUpperCase();
+  if (h.length % 2) h = "0" + h;
+  return h;
+}
+
+function paeth(a, b, c) {
+  const p = a + b - c;
+  const pa = Math.abs(p - a);
+  const pb = Math.abs(p - b);
+  const pc = Math.abs(p - c);
+  if (pa <= pb && pa <= pc) return a;
+  if (pb <= pc) return b;
+  return c;
+}
+
+function unfilterPng(data, rowBytes) {
+  const stride = rowBytes + 1;
+  if (rowBytes < 1 || data.length < stride) return data;
+  const rows = Math.floor(data.length / stride);
+  const out = new Uint8Array(rows * rowBytes);
+  let prev = new Uint8Array(rowBytes);
+  for (let r = 0; r < rows; r++) {
+    const filter = data[r * stride];
+    const cur = new Uint8Array(rowBytes);
+    for (let i = 0; i < rowBytes; i++) {
+      const x = data[r * stride + 1 + i];
+      const left = i > 0 ? cur[i - 1] : 0;
+      const up = prev[i];
+      const ul = i > 0 ? prev[i - 1] : 0;
+      let v = x;
+      if (filter === 1) v = (x + left) & 255;
+      else if (filter === 2) v = (x + up) & 255;
+      else if (filter === 3) v = (x + ((left + up) >> 1)) & 255;
+      else if (filter === 4) v = (x + paeth(left, up, ul)) & 255;
+      cur[i] = v;
+    }
+    out.set(cur, r * rowBytes);
+    prev = cur;
+  }
+  return out;
+}
+
+function unfilterTiff(data, rowBytes) {
+  const out = new Uint8Array(data.length);
+  for (let i = 0; i < data.length; i++) {
+    const left = i % rowBytes === 0 ? 0 : out[i - 1];
+    out[i] = (data[i] + left) & 255;
+  }
+  return out;
+}
+
+function applyPredictor(data, parm) {
+  if (!parm || typeof parm !== "object" || parm instanceof Uint8Array) return data;
+  const predictor = Number(parm.Predictor || 1);
+  if (predictor === 1) return data;
+  const columns = Number(parm.Columns || 1);
+  const colors = Number(parm.Colors || 1);
+  const bpc = Number(parm.BitsPerComponent || 8);
+  const rowBytes = Math.max(1, Math.ceil((columns * colors * bpc) / 8));
+  if (predictor === 2) return unfilterTiff(data, rowBytes);
+  if (predictor >= 10) return unfilterPng(data, rowBytes);
+  return data;
+}
+
+async function inflateWith(format, bytes) {
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(format));
+  const buf = await new Response(stream).arrayBuffer();
+  return new Uint8Array(buf);
+}
+
+async function inflate(bytes) {
+  try {
+    return await inflateWith("deflate", bytes);
+  } catch (err) {
+    try {
+      return await inflateWith("deflate-raw", bytes);
+    } catch (err2) {
+      throw new PdfReadError("Could not expand a compressed stream.", "flate", { cause: err2 });
+    }
+  }
+}
+
+function asciiHexDecode(bytes) {
+  let hex = "";
+  for (let i = 0; i < bytes.length; i++) {
+    const c = bytes[i];
+    if (c === 62) break;
+    if (c <= 32) continue;
+    hex += String.fromCharCode(c);
+  }
+  return hexToBytes(hex);
+}
+
+function ascii85Decode(bytes) {
+  const out = [];
+  const group = [];
+  for (let i = 0; i < bytes.length; i++) {
+    const c = bytes[i];
+    if (c === 126) break;
+    if (c <= 32) continue;
+    if (c === 122 && group.length === 0) {
+      out.push(0, 0, 0, 0);
+      continue;
+    }
+    if (c < 33 || c > 117) continue;
+    group.push(c);
+    if (group.length === 5) {
+      let value = 0;
+      for (const g of group) value = value * 85 + (g - 33);
+      out.push((value >>> 24) & 255, (value >>> 16) & 255, (value >>> 8) & 255, value & 255);
+      group.length = 0;
+    }
+  }
+  if (group.length > 1) {
+    const keep = group.length - 1;
+    while (group.length < 5) group.push(117);
+    let value = 0;
+    for (const g of group) value = value * 85 + (g - 33);
+    const full = [(value >>> 24) & 255, (value >>> 16) & 255, (value >>> 8) & 255, value & 255];
+    for (let i = 0; i < keep; i++) out.push(full[i]);
+  }
+  return Uint8Array.from(out);
+}
+
+function runLengthDecode(bytes) {
+  const out = [];
+  for (let i = 0; i < bytes.length; ) {
+    const n = bytes[i++];
+    if (n === 128) break;
+    if (n < 128) {
+      const count = n + 1;
+      for (let k = 0; k < count && i < bytes.length; k++) out.push(bytes[i++]);
+    } else {
+      const b = i < bytes.length ? bytes[i++] : 0;
+      const count = 257 - n;
+      for (let k = 0; k < count; k++) out.push(b);
+    }
+  }
+  return Uint8Array.from(out);
+}
+
+function isDelimByte(c) {
+  if (c < 0) return true;
+  return c === 0 || c === 9 || c === 10 || c === 12 || c === 13 || c === 32 ||
+    c === 40 || c === 41 || c === 60 || c === 62 || c === 91 || c === 93 ||
+    c === 123 || c === 125 || c === 47 || c === 37;
+}
+
+class Reader {
+  constructor(bytes) {
+    this.b = bytes;
+    this.i = 0;
+    this.n = bytes.length;
+  }
+
+  peek(offset = 0) {
+    const j = this.i + offset;
+    return j >= 0 && j < this.n ? this.b[j] : -1;
+  }
+
+  get() {
+    return this.i < this.n ? this.b[this.i++] : -1;
+  }
+
+  startsWith(text, at = this.i) {
+    for (let k = 0; k < text.length; k++) {
+      if (this.b[at + k] !== text.charCodeAt(k)) return false;
+    }
+    return true;
+  }
+
+  isDigit(c) {
+    return c >= 48 && c <= 57;
+  }
+
+  skipWsComments() {
+    while (this.i < this.n) {
+      const c = this.peek();
+      if (c === 0 || c === 9 || c === 10 || c === 12 || c === 13 || c === 32) {
+        this.i++;
+        continue;
+      }
+      if (c === 37) {
+        this.i++;
+        while (this.i < this.n && this.peek() !== 10 && this.peek() !== 13) this.i++;
+        continue;
+      }
+      return;
+    }
+  }
+
+  readWord() {
+    let s = "";
+    while (this.i < this.n && !isDelimByte(this.peek())) s += String.fromCharCode(this.get());
+    return s;
+  }
+
+  readNumber() {
+    this.skipWsComments();
+    let s = "";
+    const sign = this.peek();
+    if (sign === 43 || sign === 45) s += String.fromCharCode(this.get());
+    let saw = false;
+    while (this.isDigit(this.peek())) {
+      saw = true;
+      s += String.fromCharCode(this.get());
+    }
+    if (this.peek() === 46) {
+      s += ".";
+      this.get();
+      while (this.isDigit(this.peek())) {
+        saw = true;
+        s += String.fromCharCode(this.get());
+      }
+    }
+    if (!saw) throw new PdfReadError("Could not read a number in the PDF.", "syntax");
+    return Number(s);
+  }
+
+  readNumberOrRef() {
+    const num = this.readNumber();
+    const save = this.i;
+    this.skipWsComments();
+    if (this.isDigit(this.peek()) || this.peek() === 43 || this.peek() === 45) {
+      const gen = this.readNumber();
+      const afterGen = this.i;
+      this.skipWsComments();
+      if (this.peek() === 82 && isDelimByte(this.peek(1))) {
+        this.i++;
+        return { ref: true, num, gen };
+      }
+      this.i = afterGen;
+      this.i = save;
+    }
+    return num;
+  }
+
+  readName() {
+    this.get();
+    let s = "";
+    while (this.i < this.n && !isDelimByte(this.peek())) {
+      let c = this.get();
+      if (c === 35) {
+        const h1 = this.get();
+        const h2 = this.get();
+        c = parseInt(String.fromCharCode(h1) + String.fromCharCode(h2), 16);
+      }
+      s += String.fromCharCode(c);
+    }
+    return s;
+  }
+
+  readLiteralString() {
+    this.get();
+    const out = [];
+    let depth = 1;
+    while (this.i < this.n && depth > 0) {
+      const c = this.get();
+      if (c === 92) {
+        const n = this.get();
+        if (n === 110) out.push(10);
+        else if (n === 114) out.push(13);
+        else if (n === 116) out.push(9);
+        else if (n === 98) out.push(8);
+        else if (n === 102) out.push(12);
+        else if (n === 40 || n === 41 || n === 92) out.push(n);
+        else if (n === 13) {
+          if (this.peek() === 10) this.get();
+        } else if (n === 10) {
+          /* line continuation */
+        } else if (n >= 48 && n <= 55) {
+          let oct = String.fromCharCode(n);
+          for (let k = 0; k < 2; k++) {
+            const p = this.peek();
+            if (p >= 48 && p <= 55) oct += String.fromCharCode(this.get());
+            else break;
+          }
+          out.push(parseInt(oct, 8) & 255);
+        } else if (n >= 0) out.push(n);
+      } else if (c === 40) {
+        depth++;
+        out.push(c);
+      } else if (c === 41) {
+        depth--;
+        if (depth > 0) out.push(c);
+      } else out.push(c);
+    }
+    return Uint8Array.from(out);
+  }
+
+  readHexString() {
+    this.get();
+    let hex = "";
+    while (this.i < this.n && this.peek() !== 62) {
+      const c = this.get();
+      if (c <= 32) continue;
+      hex += String.fromCharCode(c);
+    }
+    if (this.peek() === 62) this.get();
+    return hexToBytes(hex);
+  }
+
+  readArray() {
+    this.get();
+    const arr = [];
+    while (this.i < this.n) {
+      this.skipWsComments();
+      if (this.peek() === 93) {
+        this.get();
+        break;
+      }
+      if (this.peek() < 0) break;
+      arr.push(this.readValue());
+    }
+    return arr;
+  }
+
+  readDict() {
+    this.get();
+    this.get();
+    const dict = Object.create(null);
+    while (this.i < this.n) {
+      this.skipWsComments();
+      if (this.peek() === 62 && this.peek(1) === 62) {
+        this.get();
+        this.get();
+        break;
+      }
+      if (this.peek() !== 47) throw new PdfReadError("Could not read a PDF dictionary.", "syntax");
+      const name = this.readName();
+      dict[name] = this.readValue();
+    }
+    const save = this.i;
+    this.skipWsComments();
+    if (this.startsWith("stream") && isDelimByte(this.peek(6))) {
+      this.i += 6;
+      if (this.peek() === 13) {
+        this.get();
+        if (this.peek() === 10) this.get();
+      } else if (this.peek() === 10) this.get();
+      return { dict, streamStart: this.i, length: dict.Length, raw: null };
+    }
+    this.i = save;
+    return dict;
+  }
+
+  readValue() {
+    this.skipWsComments();
+    const c = this.peek();
+    if (c < 0) throw new PdfReadError("The PDF ended early.", "syntax");
+    if (c === 40) return this.readLiteralString();
+    if (c === 60) {
+      if (this.peek(1) === 60) return this.readDict();
+      return this.readHexString();
+    }
+    if (c === 91) return this.readArray();
+    if (c === 47) return this.readName();
+    if (c === 43 || c === 45 || c === 46 || this.isDigit(c)) return this.readNumberOrRef();
+    const word = this.readWord();
+    if (word === "true") return true;
+    if (word === "false") return false;
+    if (word === "null") return null;
+    throw new PdfReadError("Could not read a PDF value.", "syntax");
+  }
+}
+
+function dictOf(val) {
+  if (!val || typeof val !== "object") return null;
+  if (val instanceof Uint8Array) return null;
+  if (val.dict && typeof val.dict === "object") return val.dict;
+  if (val.ref) return null;
+  if (Array.isArray(val)) return null;
+  return val;
+}
+
+function parseToUnicode(bytes) {
+  const text = bytesToBinaryString(bytes);
+  const bfchar = new Map();
+  const ranges = [];
+  const lengths = new Set();
+
+  function takeHex(section) {
+    const all = [];
+    const re = /<([0-9A-Fa-f]+)>/g;
+    let m;
+    while ((m = re.exec(section))) all.push(normHex(m[1]));
+    return all;
+  }
+
+  const charRe = /beginbfchar([\s\S]*?)endbfchar/g;
+  let m;
+  while ((m = charRe.exec(text))) {
+    const pairs = takeHex(m[1]);
+    for (let i = 0; i + 1 < pairs.length; i += 2) {
+      bfchar.set(pairs[i], utf16FromBytes(hexToBytes(pairs[i + 1])));
+      lengths.add(pairs[i].length / 2);
+    }
+  }
+
+  const rangeRe = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*(?:<([0-9A-Fa-f]+)>|\[([\s\S]*?)\])/g;
+  const rangeBlocks = text.match(/beginbfrange[\s\S]*?endbfrange/g) || [];
+  for (const block of rangeBlocks) {
+    rangeRe.lastIndex = 0;
+    let rm;
+    while ((rm = rangeRe.exec(block))) {
+      const loHex = normHex(rm[1]);
+      const hiHex = normHex(rm[2]);
+      const len = loHex.length / 2;
+      lengths.add(len);
+      if (rm[3]) {
+        ranges.push({
+          lo: parseInt(loHex, 16),
+          hi: parseInt(hiHex, 16),
+          len,
+          destHex: normHex(rm[3]),
+          array: null,
+        });
+      } else {
+        const dests = takeHex(rm[4] || "");
+        ranges.push({
+          lo: parseInt(loHex, 16),
+          hi: parseInt(hiHex, 16),
+          len,
+          destHex: null,
+          array: dests.map((h) => utf16FromBytes(hexToBytes(h))),
+        });
+      }
+    }
+  }
+
+  const spaceBlocks = text.match(/begincodespacerange[\s\S]*?endcodespacerange/g) || [];
+  for (const block of spaceBlocks) {
+    const pairs = takeHex(block);
+    for (let i = 0; i + 1 < pairs.length; i += 2) lengths.add(pairs[i].length / 2);
+  }
+  if (lengths.size === 0) lengths.add(1);
+  const ordered = [...lengths].filter((n) => n > 0).sort((a, b) => b - a);
+  return { bfchar, ranges, lengths: ordered };
+}
+
+function shiftDest(destHex, delta) {
+  if (!delta) return utf16FromBytes(hexToBytes(destHex));
+  const bytes = hexToBytes(destHex);
+  let n = delta;
+  for (let i = bytes.length - 1; i >= 0 && n > 0; i--) {
+    const sum = bytes[i] + n;
+    bytes[i] = sum & 255;
+    n = sum >>> 8;
+  }
+  return utf16FromBytes(bytes);
+}
+
+function decodeWithCmap(cmap, bytes) {
+  let i = 0;
+  let text = "";
+  let missing = 0;
+  while (i < bytes.length) {
+    let hit = null;
+    for (const len of cmap.lengths) {
+      if (i + len > bytes.length) continue;
+      const hex = bytesToHex(bytes.subarray(i, i + len));
+      if (cmap.bfchar.has(hex)) {
+        hit = { len, text: cmap.bfchar.get(hex) };
+        break;
+      }
+      const code = parseInt(hex, 16);
+      const range = cmap.ranges.find((r) => r.len === len && code >= r.lo && code <= r.hi);
+      if (range) {
+        const offset = code - range.lo;
+        const value = range.array ? (range.array[offset] || "") : shiftDest(range.destHex, offset);
+        hit = { len, text: value };
+        break;
+      }
+    }
+    if (!hit) {
+      missing++;
+      i++;
+      continue;
+    }
+    text += hit.text;
+    i += hit.len;
+  }
+  return { text, missing };
+}
+
+function decodeSimple(bytes) {
+  if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
+    return { text: utf16FromBytes(bytes.subarray(2)), missing: 0 };
+  }
+  return { text: WIN_DECODER.decode(bytes), missing: 0 };
+}
+
+function decodePdfString(font, bytes) {
+  if (!(bytes instanceof Uint8Array) || bytes.length === 0) return { text: "", missing: 0 };
+  if (font && font.cmap) return decodeWithCmap(font.cmap, bytes);
+  if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) return decodeSimple(bytes);
+  if (font && font.subtype === "Type0") return { text: "", missing: bytes.length };
+  return decodeSimple(bytes);
+}
+
+function textWidth(text, fontSize, scale) {
+  let ems = 0;
+  for (const ch of text) {
+    const cp = ch.codePointAt(0);
+    if (cp > 0x2e80) ems += 1;
+    else if (ch === " ") ems += 0.33;
+    else ems += 0.5;
+  }
+  return ems * fontSize * scale;
+}
+
+function tokenizeContent(bytes) {
+  const r = new Reader(bytes);
+  const tokens = [];
+  let guard = 0;
+  while (r.i < r.n && guard < bytes.length + 10) {
+    const before = r.i;
+    r.skipWsComments();
+    if (r.i >= r.n) break;
+    const c = r.peek();
+    if (c === 40) tokens.push({ t: "s", v: r.readLiteralString() });
+    else if (c === 60) {
+      if (r.peek(1) === 60) tokens.push({ t: "d", v: r.readDict() });
+      else tokens.push({ t: "s", v: r.readHexString() });
+    } else if (c === 91) tokens.push({ t: "a", v: r.readArray() });
+    else if (c === 47) tokens.push({ t: "n", v: r.readName() });
+    else if (c === 43 || c === 45 || c === 46 || r.isDigit(c)) tokens.push({ t: "num", v: r.readNumber() });
+    else {
+      const word = r.readWord();
+      if (word) tokens.push({ t: "op", v: word });
+    }
+    if (r.i === before) r.i++;
+    guard++;
+  }
+  return tokens;
+}
+
+function assembleChunks(chunks) {
+  const real = chunks.filter((ch) => ch.text);
+  if (!real.length) return "";
+  const sorted = real.toSorted((a, b) => (b.y - a.y) || (a.x - b.x));
+  const lines = [];
+  for (const ch of sorted) {
+    const size = Math.max(ch.size || 12, 4);
+    const last = lines.at(-1);
+    if (last && Math.abs(last.y - ch.y) <= size * 0.45) last.items.push(ch);
+    else lines.push({ y: ch.y, size, items: [ch] });
+  }
+  return lines.map((line) => {
+    const items = line.items.toSorted((a, b) => a.x - b.x);
+    let s = "";
+    let endX = null;
+    for (const it of items) {
+      const size = Math.max(it.size || line.size || 12, 4);
+      if (endX != null) {
+        const gap = it.x - endX;
+        if (gap > size * 0.22 && !s.endsWith(" ") && !/^[,.;:)\]】]/.test(it.text)) s += " ";
+      }
+      s += it.text;
+      endX = it.x + textWidth(it.text, size, 1);
+    }
+    return s.replace(/[ \t]+$/g, "");
+  }).filter((line) => line.trim()).join("\n");
+}
+
+class PdfDoc {
+  constructor(bytes) {
+    this.bytes = bytes;
+    this.reader = new Reader(bytes);
+    this.xref = new Map();
+    this.trailer = null;
+    this.cache = new Map();
+    this.loading = new Set();
+    this.objStmLoaded = new Set();
+    this.fontCache = new Map();
+    this.encrypted = false;
+  }
+
+  findStartXref() {
+    const start = Math.max(0, this.bytes.length - 128 * 1024);
+    const tail = bytesToBinaryString(this.bytes.subarray(start));
+    let from = tail.length;
+    while (from > 0) {
+      const idx = tail.lastIndexOf("startxref", from - 1);
+      if (idx < 0) break;
+      const slice = tail.slice(idx, idx + 80);
+      const m = /startxref\s+(\d+)\s*%%EOF/.exec(slice);
+      if (m) return Number(m[1]);
+      from = idx;
+    }
+    throw new PdfReadError("This file does not look like a readable PDF.", "header");
+  }
+
+  readIndirect(offset) {
+    const r = this.reader;
+    r.i = offset;
+    r.skipWsComments();
+    r.readNumber();
+    r.readNumber();
+    r.skipWsComments();
+    const word = r.readWord();
+    if (word !== "obj") throw new PdfReadError("Could not read a PDF object.", "syntax");
+    return r.readValue();
+  }
+
+  readClassicXref() {
+    const r = this.reader;
+    r.readWord();
+    const entries = new Map();
+    while (r.i < r.n) {
+      r.skipWsComments();
+      if (r.startsWith("trailer")) break;
+      const startNum = r.readNumber();
+      const count = r.readNumber();
+      for (let i = 0; i < count; i++) {
+        const offset = r.readNumber();
+        const gen = r.readNumber();
+        r.skipWsComments();
+        const flag = r.readWord();
+        entries.set(startNum + i, {
+          type: flag === "n" ? 1 : 0,
+          offset,
+          gen,
+          streamNum: 0,
+          index: 0,
+        });
+      }
+    }
+    r.readWord();
+    const trailer = r.readValue();
+    return { entries, trailer: dictOf(trailer) || trailer };
+  }
+
+  parseXrefStream(dict, data) {
+    const W = (dict.W || [1, 2, 1]).map(Number);
+    const entryLen = W.reduce((sum, n) => sum + n, 0);
+    if (!entryLen) throw new PdfReadError("Could not read the PDF index.", "xref");
+    const index = Array.isArray(dict.Index) ? dict.Index.map(Number) : [0, Number(dict.Size || Math.floor(data.length / entryLen))];
+    const entries = new Map();
+    let p = 0;
+    for (let k = 0; k + 1 < index.length; k += 2) {
+      const startNum = index[k];
+      const count = index[k + 1];
+      for (let i = 0; i < count; i++) {
+        if (p + entryLen > data.length) break;
+        const row = data.subarray(p, p + entryLen);
+        p += entryLen;
+        const fields = [];
+        let o = 0;
+        for (const width of W) {
+          let v = 0;
+          for (let b = 0; b < width; b++) v = v * 256 + row[o++];
+          fields.push(v);
+        }
+        const type = W[0] === 0 ? 1 : fields[0];
+        const f2 = fields[1] || 0;
+        const f3 = fields[2] || 0;
+        entries.set(startNum + i, { type, offset: f2, gen: f3, streamNum: f2, index: f3 });
+      }
+    }
+    return { entries, trailer: dict };
+  }
+
+  async readXrefSection(offset) {
+    this.reader.i = offset;
+    this.reader.skipWsComments();
+    if (this.reader.startsWith("xref") && isDelimByte(this.reader.peek(4))) return this.readClassicXref();
+    const obj = this.readIndirect(offset);
+    if (!obj || !obj.dict) throw new PdfReadError("Could not read the PDF index.", "xref");
+    const raw = await this.ensureRaw(obj);
+    const data = await this.decodeStream({ dict: obj.dict, raw });
+    return this.parseXrefStream(obj.dict, data);
+  }
+
+  mergeXref(entries, override) {
+    for (const [key, value] of entries) {
+      if (override || !this.xref.has(key)) this.xref.set(key, value);
+    }
+  }
+
+  async init() {
+    const headerAt = this.findHeader();
+    if (headerAt < 0) throw new PdfReadError("This file is not a PDF.", "header");
+    let pos = this.findStartXref();
+    const seen = new Set();
+    let newest = true;
+    while (pos && !seen.has(pos)) {
+      seen.add(pos);
+      const section = await this.readXrefSection(pos);
+      this.mergeXref(section.entries, newest);
+      if (newest) this.trailer = section.trailer;
+      newest = false;
+      const trailer = section.trailer || {};
+      if (trailer.XRefStm && !seen.has(trailer.XRefStm)) {
+        const extra = await this.readXrefSection(trailer.XRefStm);
+        this.mergeXref(extra.entries, false);
+        seen.add(trailer.XRefStm);
+      }
+      pos = typeof trailer.Prev === "number" ? trailer.Prev : 0;
+    }
+    if (!this.trailer) throw new PdfReadError("Could not read the PDF index.", "xref");
+    if (this.trailer.Encrypt) this.encrypted = true;
+  }
+
+  findHeader() {
+    const limit = Math.min(this.bytes.length, 1024);
+    for (let i = 0; i < limit - 4; i++) {
+      if (this.bytes[i] === 37 && this.bytes[i + 1] === 80 && this.bytes[i + 2] === 68 && this.bytes[i + 3] === 70) return i;
+    }
+    return -1;
+  }
+
+  async ensureRaw(obj) {
+    if (!obj || !obj.dict) return new Uint8Array();
+    if (obj.raw) return obj.raw;
+    let length = obj.length;
+    if (length && length.ref) length = await this.get(length);
+    if (typeof length !== "number" || length < 0) throw new PdfReadError("Could not find the end of a PDF stream.", "stream");
+    const end = obj.streamStart + length;
+    if (obj.streamStart == null || end > this.bytes.length) throw new PdfReadError("Could not find the end of a PDF stream.", "stream");
+    obj.raw = this.bytes.subarray(obj.streamStart, end);
+    return obj.raw;
+  }
+
+  async get(ref) {
+    if (!ref || typeof ref !== "object" || !ref.ref) return ref;
+    const num = ref.num;
+    if (this.cache.has(num)) return this.cache.get(num);
+    if (this.loading.has(num)) throw new PdfReadError("This PDF object refers to itself.", "cycle");
+    const ent = this.xref.get(num);
+    if (!ent || ent.type === 0) return null;
+    this.loading.add(num);
+    try {
+      if (ent.type === 1) {
+        const value = this.readIndirect(ent.offset);
+        this.cache.set(num, value);
+        return value;
+      }
+      if (ent.type === 2) {
+        await this.loadObjStm(ent.streamNum);
+        return this.cache.get(num) ?? null;
+      }
+      return null;
+    } finally {
+      this.loading.delete(num);
+    }
+  }
+
+  async loadObjStm(num) {
+    if (this.objStmLoaded.has(num)) return;
+    this.objStmLoaded.add(num);
+    const wrapper = await this.get({ ref: true, num, gen: 0 });
+    const dict = dictOf(wrapper);
+    if (!dict) throw new PdfReadError("Could not read a PDF object stream.", "objstm");
+    const raw = await this.ensureRaw(wrapper);
+    const data = await this.decodeStream({ dict, raw });
+    const count = Number(dict.N || 0);
+    const first = Number(dict.First || 0);
+    const header = bytesToBinaryString(data.subarray(0, first)).trim().split(/\s+/).map(Number);
+    for (let i = 0; i < count; i++) {
+      const objNum = header[i * 2];
+      const rel = header[i * 2 + 1];
+      const start = first + rel;
+      const end = i + 1 < count ? first + header[(i + 1) * 2 + 1] : data.length;
+      const reader = new Reader(data.subarray(start, Math.max(start, end)));
+      const value = reader.readValue();
+      this.cache.set(objNum, value);
+    }
+  }
+
+  async decodeStream(obj) {
+    let data = obj.raw;
+    let filters = obj.dict.Filter;
+    if (!filters) return applyPredictor(data, await this.parmOf(obj.dict.DecodeParms || obj.dict.DP));
+    if (!Array.isArray(filters)) filters = [filters];
+    let parms = obj.dict.DecodeParms || obj.dict.DP || null;
+    if (parms && parms.ref) parms = await this.get(parms);
+    const parmList = !parms ? filters.map(() => null) : (Array.isArray(parms) ? parms : [parms]);
+    for (let i = 0; i < filters.length; i++) {
+      data = await this.applyFilter(filters[i], data);
+      const parm = parmList[i] && parmList[i].ref ? await this.get(parmList[i]) : parmList[i];
+      data = applyPredictor(data, dictOf(parm) || parm);
+    }
+    return data;
+  }
+
+  async parmOf(parm) {
+    if (parm && parm.ref) parm = await this.get(parm);
+    return dictOf(parm) || parm;
+  }
+
+  async applyFilter(name, data) {
+    if (name === "FlateDecode" || name === "Fl") return inflate(data);
+    if (name === "ASCIIHexDecode" || name === "AHx") return asciiHexDecode(data);
+    if (name === "ASCII85Decode" || name === "A85") return ascii85Decode(data);
+    if (name === "RunLengthDecode" || name === "RL") return runLengthDecode(data);
+    if (name === "LZWDecode" || name === "LZW") throw new PdfReadError("This PDF uses LZW compression, which this offline reader does not open.", "lzw");
+    if (name === "Crypt") return data;
+    throw new PdfReadError("This PDF uses a compression this offline reader does not open.", "filter");
+  }
+
+  async collectPages() {
+    const rootObj = await this.get(this.trailer.Root);
+    const root = dictOf(rootObj);
+    if (!root || !root.Pages) return [];
+    const pages = [];
+    const seen = new Set();
+    const walk = async (nodeRef) => {
+      const key = nodeRef && nodeRef.ref ? nodeRef.num : null;
+      if (key != null && seen.has(key)) return;
+      if (key != null) seen.add(key);
+      const obj = nodeRef && nodeRef.ref ? await this.get(nodeRef) : nodeRef;
+      const node = dictOf(obj);
+      if (!node) return;
+      if (node.Type === "Page" || (node.Contents && node.Type !== "Pages")) {
+        pages.push(node);
+        return;
+      }
+      const kids = Array.isArray(node.Kids) ? node.Kids : [];
+      for (const kid of kids) await walk(kid);
+    };
+    await walk(root.Pages);
+    return pages;
+  }
+
+  async inheritedResources(page) {
+    let node = page;
+    const seen = new Set();
+    while (node) {
+      if (node.Resources) {
+        const res = node.Resources.ref ? await this.get(node.Resources) : node.Resources;
+        return dictOf(res) || Object.create(null);
+      }
+      if (!node.Parent || !node.Parent.ref || seen.has(node.Parent.num)) break;
+      seen.add(node.Parent.num);
+      node = dictOf(await this.get(node.Parent));
+    }
+    return Object.create(null);
+  }
+
+  async contentBytes(page) {
+    if (!page.Contents) return new Uint8Array();
+    const parts = Array.isArray(page.Contents) ? page.Contents : [page.Contents];
+    const chunks = [];
+    for (const part of parts) {
+      const obj = part && part.ref ? await this.get(part) : part;
+      if (!obj || !obj.dict || obj.streamStart == null) continue;
+      const raw = await this.ensureRaw(obj);
+      chunks.push(await this.decodeStream({ dict: obj.dict, raw }));
+    }
+    let total = 0;
+    for (const chunk of chunks) total += chunk.length + 1;
+    const out = new Uint8Array(total);
+    let o = 0;
+    for (const chunk of chunks) {
+      out.set(chunk, o);
+      o += chunk.length;
+      out[o++] = 10;
+    }
+    return out;
+  }
+
+  async loadFont(val) {
+    const key = val && val.ref ? "f" + val.num : null;
+    if (key && this.fontCache.has(key)) return this.fontCache.get(key);
+    const obj = val && val.ref ? await this.get(val) : val;
+    const dict = dictOf(obj) || Object.create(null);
+    let cmap = null;
+    if (dict.ToUnicode) {
+      try {
+        const tu = dict.ToUnicode.ref ? await this.get(dict.ToUnicode) : dict.ToUnicode;
+        if (tu && tu.dict && tu.streamStart != null) {
+          const raw = await this.ensureRaw(tu);
+          const data = await this.decodeStream({ dict: tu.dict, raw });
+          cmap = parseToUnicode(data);
+        }
+      } catch {
+        cmap = null;
+      }
+    }
+    const font = {
+      cmap,
+      encoding: typeof dict.Encoding === "string" ? dict.Encoding : "",
+      subtype: typeof dict.Subtype === "string" ? dict.Subtype : "",
+    };
+    if (key) this.fontCache.set(key, font);
+    return font;
+  }
+
+  async extractContent(bytes, resources, depth, stats) {
+    const tokens = tokenizeContent(bytes);
+    const fonts = new Map();
+    const fontRes = resources.Font && resources.Font.ref ? dictOf(await this.get(resources.Font)) : dictOf(resources.Font);
+    if (fontRes) {
+      for (const [name, val] of Object.entries(fontRes)) {
+        try {
+          fonts.set(name, await this.loadFont(val));
+        } catch {
+          fonts.set(name, { cmap: null, encoding: "", subtype: "" });
+        }
+      }
+    }
+    const xoRes = resources.XObject && resources.XObject.ref ? dictOf(await this.get(resources.XObject)) : dictOf(resources.XObject);
+    const chunks = [];
+    const stack = [];
+    let font = null;
+    let fontSize = 12;
+    let leading = 14;
+    let tm = [1, 0, 0, 1, 0, 0];
+    let tlm = [1, 0, 0, 1, 0, 0];
+    let penX = null;
+
+    const scaleOf = () => Math.hypot(tm[0], tm[1]) || 1;
+    const sizeOf = () => Math.max(0.1, fontSize * scaleOf());
+    const resetPen = () => {
+      penX = tm[4];
+    };
+    const translate = (tx, ty) => {
+      const [a, b, c, d, e, f] = tlm;
+      const e2 = a * tx + c * ty + e;
+      const f2 = b * tx + d * ty + f;
+      tm = [a, b, c, d, e2, f2];
+      tlm = tm.slice();
+      resetPen();
+    };
+    const show = (strBytes) => {
+      stats.textOps++;
+      const decoded = decodePdfString(font, strBytes);
+      stats.missing += decoded.missing;
+      if (!decoded.text) return;
+      const size = sizeOf();
+      const x = penX == null ? tm[4] : penX;
+      chunks.push({ x, y: tm[5], size, text: decoded.text });
+      penX = x + textWidth(decoded.text, fontSize, scaleOf());
+    };
+
+    for (const tok of tokens) {
+      if (tok.t !== "op") {
+        stack.push(tok);
+        continue;
+      }
+      const op = tok.v;
+      if (op === "BT") {
+        tm = [1, 0, 0, 1, 0, 0];
+        tlm = tm.slice();
+        resetPen();
+      } else if (op === "ET") {
+        penX = null;
+      } else if (op === "Tf") {
+        const sizeTok = stack.pop();
+        const nameTok = stack.pop();
+        fontSize = sizeTok && sizeTok.t === "num" ? sizeTok.v : fontSize;
+        const name = nameTok && nameTok.t === "n" ? nameTok.v : "";
+        font = fonts.get(name) || null;
+      } else if (op === "Tm") {
+        const f = numOf(stack.pop());
+        const e = numOf(stack.pop());
+        const d = numOf(stack.pop());
+        const c = numOf(stack.pop());
+        const b = numOf(stack.pop());
+        const a = numOf(stack.pop());
+        tm = [a, b, c, d, e, f];
+        tlm = tm.slice();
+        resetPen();
+      } else if (op === "Td") {
+        const ty = numOf(stack.pop());
+        const tx = numOf(stack.pop());
+        translate(tx, ty);
+      } else if (op === "TD") {
+        const ty = numOf(stack.pop());
+        const tx = numOf(stack.pop());
+        leading = -ty;
+        translate(tx, ty);
+      } else if (op === "T*") {
+        translate(0, -leading);
+      } else if (op === "TL") {
+        leading = numOf(stack.pop());
+      } else if (op === "Tj") {
+        const item = stack.pop();
+        if (item && item.t === "s") show(item.v);
+      } else if (op === "'") {
+        translate(0, -leading);
+        const item = stack.pop();
+        if (item && item.t === "s") show(item.v);
+      } else if (op === '"') {
+        const item = stack.pop();
+        stack.pop();
+        stack.pop();
+        translate(0, -leading);
+        if (item && item.t === "s") show(item.v);
+      } else if (op === "TJ") {
+        const item = stack.pop();
+        const arr = item && item.t === "a" ? item.v : [];
+        for (const piece of arr) {
+          if (piece instanceof Uint8Array) show(piece);
+          else if (typeof piece === "number") {
+            const x = penX == null ? tm[4] : penX;
+            penX = x + (-piece / 1000) * fontSize * scaleOf();
+          }
+        }
+      } else if (op === "Do") {
+        const nameTok = stack.pop();
+        const name = nameTok && nameTok.t === "n" ? nameTok.v : "";
+        if (xoRes && name && depth < 4) {
+          const xoVal = xoRes[name];
+          try {
+            const xo = xoVal && xoVal.ref ? await this.get(xoVal) : xoVal;
+            const xd = dictOf(xo);
+            if (xd && xd.Subtype === "Image") stats.images++;
+            else if (xd && xd.Subtype === "Form" && xo && xo.streamStart != null) {
+              const raw = await this.ensureRaw(xo);
+              const data = await this.decodeStream({ dict: xd, raw });
+              let formResources = resources;
+              if (xd.Resources) {
+                const resolved = xd.Resources.ref ? await this.get(xd.Resources) : xd.Resources;
+                formResources = dictOf(resolved) || resources;
+              }
+              const sub = await this.extractContent(data, formResources, depth + 1, stats);
+              chunks.push(...sub);
+            } else if (xd) stats.images++;
+          } catch {
+            stats.images++;
+          }
+        } else stats.images++;
+      } else if (op === "BI") {
+        stats.images++;
+      }
+      stack.length = 0;
+    }
+    return chunks;
+  }
+}
+
+function numOf(tok) {
+  return tok && tok.t === "num" ? tok.v : 0;
+}
+
+function kindMessage(kind) {
+  if (kind === "selectable") {
+    return "This PDF has selectable text. The extract is a reference while you work. On a complex page, the reading order can be wrong, so check the PDF before you approve a term.";
+  }
+  if (kind === "scanned") {
+    return "This PDF looks like scanned images. This app cannot read words from a scan. It does not use an online OCR service. Type or paste the terms you find.";
+  }
+  if (kind === "mixed") {
+    return "Some pages have selectable text and some look like scans. Use the extract where it has words. For the scanned pages, type or paste the terms you find. This app does not use online OCR.";
+  }
+  if (kind === "encrypted") {
+    return "This PDF is protected. This app cannot unlock it, and it will not send it anywhere. Ask for an unprotected copy, or type the terms you can read.";
+  }
+  if (kind === "lzw") {
+    return "This PDF uses LZW compression, which this offline reader does not open. Type or paste the terms you find. Nothing was uploaded.";
+  }
+  return "This app could not get usable text from this PDF. It may be a scan, or the fonts may not include a Unicode map. Type or paste the terms you find. This app does not use online OCR.";
+}
+
+function classify(pageStats) {
+  let textPages = 0;
+  let scanPages = 0;
+  let decoded = 0;
+  let missing = 0;
+  for (const page of pageStats) {
+    decoded += page.chars;
+    missing += page.missing;
+    if (page.chars >= 8) textPages++;
+    else if (page.images > 0) scanPages++;
+  }
+  const ratio = (decoded + missing) > 0 ? missing / (decoded + missing) : 0;
+  if (textPages > 0 && scanPages > 0) return "mixed";
+  if (textPages === 0 && scanPages > 0 && decoded < 12) return "scanned";
+  if (decoded > 0 && ratio < 0.45) return "selectable";
+  if (decoded > 0 && scanPages > 0) return "mixed";
+  if (scanPages > 0) return "scanned";
+  return "unreadable";
+}
+
+function nonSpaceLength(text) {
+  let n = 0;
+  for (const ch of text) if (!/\s/u.test(ch)) n++;
+  return n;
+}
+
+async function extractPdfDocument(buffer, onProgress) {
+  const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+  const empty = {
+    pageCount: 0,
+    kind: "unreadable",
+    message: kindMessage("unreadable"),
+    text: "",
+    charCount: 0,
+    imageCount: 0,
+    warnings: [],
+  };
+  if (bytes.length < 8) return empty;
+  let doc;
+  try {
+    doc = new PdfDoc(bytes);
+    await doc.init();
+  } catch (err) {
+    if (err instanceof PdfReadError && err.code === "lzw") {
+      return { ...empty, kind: "lzw", message: kindMessage("lzw"), warnings: [err.message] };
+    }
+    return { ...empty, warnings: [err && err.message ? err.message : "Could not open the PDF."] };
+  }
+  if (doc.encrypted) {
+    let pageCount = null;
+    try {
+      pageCount = (await doc.collectPages()).length;
+    } catch {
+      pageCount = null;
+    }
+    return {
+      pageCount,
+      kind: "encrypted",
+      message: kindMessage("encrypted"),
+      text: "",
+      charCount: 0,
+      imageCount: 0,
+      warnings: [],
+    };
+  }
+  let pages = [];
+  try {
+    pages = await doc.collectPages();
+  } catch (err) {
+    return { ...empty, warnings: [err && err.message ? err.message : "Could not find the pages."] };
+  }
+  const pageTexts = [];
+  const pageStats = [];
+  const warnings = [];
+  let imageCount = 0;
+  for (let i = 0; i < pages.length; i++) {
+    if (typeof onProgress === "function") {
+      try { onProgress(i + 1, pages.length); } catch { /* ignore a bad progress callback */ }
+    }
+    const stats = { chars: 0, missing: 0, images: 0, textOps: 0 };
+    try {
+      const resources = await doc.inheritedResources(pages[i]);
+      const content = await doc.contentBytes(pages[i]);
+      const chunks = await doc.extractContent(content, resources, 0, stats);
+      const text = assembleChunks(chunks).replace(/\u0000/g, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      stats.chars = nonSpaceLength(text);
+      pageTexts.push(text);
+    } catch (err) {
+      pageTexts.push("");
+      if (err instanceof PdfReadError && err.code === "lzw") {
+        return {
+          pageCount: pages.length,
+          kind: "lzw",
+          message: kindMessage("lzw"),
+          text: "",
+          charCount: 0,
+          imageCount,
+          warnings: [err.message],
+        };
+      }
+      warnings.push("Page " + (i + 1) + " could not be read.");
+    }
+    imageCount += stats.images;
+    pageStats.push(stats);
+    if (i % 1 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+  const kind = pages.length ? classify(pageStats) : "unreadable";
+  const text = pageTexts.map((t, i) => "--- Page " + (i + 1) + " ---\n" + t.trim()).join("\n\n");
+  const charCount = pageStats.reduce((sum, page) => sum + page.chars, 0);
+  return {
+    pageCount: pages.length,
+    kind,
+    message: kindMessage(kind),
+    text: charCount ? text : "",
+    charCount,
+    imageCount,
+    warnings,
+  };
+}
+/* PDF_EXTRACTOR_END */
+/* Offline stylebook app. No network calls. */
+"use strict";
+
+const STORAGE_KEY = "us-manual-stylebook-v1";
+const THEME_KEY = "us-manual-stylebook-theme";
+const DB_NAME = "us-manual-stylebook";
+const DB_STORE = "files";
+
+const STEPS = [
+  ["source", "Source PDF"],
+  ["foundation", "Foundation"],
+  ["terms", "Termbase"],
+  ["numbers", "Numbers and units"],
+  ["safety", "Safety"],
+  ["syntax", "Syntax"],
+  ["layout", "Layout and graphics"],
+  ["workflow", "Workflow"],
+  ["review", "Review and export"],
+].map(([id, label]) => ({ id, label }));
+
+const READERS = [
+  ["field-technician", "Field technician"],
+  ["maintenance-engineer", "Maintenance engineer"],
+  ["electrical-engineer", "Electrical engineer"],
+  ["other", "Other"],
+];
+
+const SCOPES = [
+  ["user-manual", "User manual"],
+  ["service-guide", "Service and repair guide"],
+  ["datasheet", "Datasheet"],
+  ["spec-sheet", "Spec sheet"],
+  ["other", "Other"],
+];
+
+const STANDARDS = [
+  ["ANSI Z535.6", "Safety messages in the manual: the signal word, and the words that say the hazard, how to avoid it, and the consequence."],
+  ["ANSI Z535.4", "Safety labels on the machine. The manual uses the same signal word as the label for the same hazard."],
+  ["ISO 20607", "General principles for a machinery instruction handbook. China's identical adoption is GB/T 42598-2023."],
+];
+
+const SIGNALS = [
+  ["DANGER", "danger", "Death or serious injury will result if not avoided."],
+  ["WARNING", "warning", "Death or serious injury could result if not avoided."],
+  ["CAUTION", "caution", "Minor or moderate injury could result if not avoided."],
+  ["NOTICE", "notice", "Property or equipment damage, not personal injury."],
+];
+
+const MANUAL_CHECKS = [
+  ["labels", "I compared the signal words in the manual with the labels on the machine."],
+  ["safetyShape", "I checked one safety message for the hazard, how to avoid it, and the consequence."],
+  ["codes", "I checked a sample page and the part codes were not translated."],
+  ["readAloud", "I read a sample of the English as a technician would."],
+  ["pilot", "Pilot edge cases are logged, or the pilot has not started."],
+];
+
+const DEFAULT_EXPANSION = "English lines are often longer than the Chinese. Plan for the English to take more room. Do not shrink the type below what a technician can read at arm's length. If a callout cannot hold the approved term, use a number and a legend.";
+const DEFAULT_TM = "Store a sentence in the translation memory only after the terminology owner accepts the terms in it. Do not store a safety sentence until the engineering reviewer has cleared it. Do not store a sentence that still contains a do-not-use term.";
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+let state = defaultState();
+let currentStep = "source";
+let navReady = false;
+let pdfBlob = null;
+let pdfUrl = "";
+let extractToken = 0;
+let saveTimer = 0;
+
+function defaultExamples() {
+  return [
+    {
+      id: "example-qudong",
+      example: true,
+      zh: "驱动",
+      en: "drive",
+      avoid: "driver; actuator",
+      notes: "EXAMPLE only. Not a client term. 驱动 can mean the drive unit, a driver, or an actuator. Approve the sense used on this machine, and use the same English name as the HMI.",
+    },
+    {
+      id: "example-jiekou",
+      example: true,
+      zh: "接口",
+      en: "port",
+      avoid: "interface; connector",
+      notes: "EXAMPLE only. Not a client term. 接口 can mean a port, an interface, or a connector. Match the name on the screen and in the spare-parts list.",
+    },
+  ];
+}
+
+function defaultClauses() {
+  return [
+    {
+      id: "clause-signoff",
+      kind: "sign-off",
+      name: "Service sign-off",
+      text: "Service complete.\nGuards installed.\nFasteners tightened.\nTools removed from the machine.\nPower restored.\nOperation checked.",
+      approved: false,
+    },
+    {
+      id: "clause-boundary",
+      kind: "disclaimer",
+      name: "What this manual does not add",
+      text: "This English manual follows the Chinese source named in the revision block. It does not add a requirement where the Chinese source is silent.",
+      approved: false,
+    },
+    {
+      id: "clause-warranty",
+      kind: "warranty",
+      name: "Warranty boundary",
+      text: "The manufacturer's warranty is the only warranty. This manual does not extend, limit, or replace it.",
+      approved: false,
+    },
+    {
+      id: "clause-label",
+      kind: "disclaimer",
+      name: "When the manual and a label disagree",
+      text: "If this manual and a label on the machine disagree, stop work and ask the engineering reviewer named in this stylebook.",
+      approved: false,
+    },
+  ];
+}
+
+function defaultChecks() {
+  return [
+    { id: "approved-terms", label: "Approved termbase wording is used for each source term.", on: true },
+    { id: "do-not-use", label: "Do-not-use wording is absent.", on: true },
+    { id: "codes", label: "Part codes, SKUs, model numbers, silkscreen labels, and error codes are unchanged.", on: true },
+    { id: "signal", label: "Each signal word matches the harm, not the Chinese word alone.", on: true },
+    { id: "units", label: "Numbers and units follow this stylebook.", on: true },
+    { id: "placeholders", label: "Placeholders, commands, and markup are unchanged.", on: true },
+    { id: "revision-tie", label: "The English revision names the same Chinese revision and machine model as this stylebook.", on: true },
+  ];
+}
+
+function defaultState() {
+  return {
+    app: "us-manual-stylebook",
+    version: 1,
+    updatedAt: "",
+    stepConfirmed: {
+      source: false,
+      foundation: false,
+      terms: false,
+      numbers: false,
+      safety: false,
+      syntax: false,
+      layout: false,
+      workflow: false,
+    },
+    source: {
+      fileName: "",
+      lastAttachedName: "",
+      machineModel: "",
+      chineseRevision: "",
+      pageCount: "",
+      pageCountDetected: null,
+      pageCountTouched: false,
+      textKind: "",
+      textKindDetected: "",
+      textKindTouched: false,
+      notes: "",
+      sizeBytes: null,
+      storedInBrowser: false,
+      extractMessage: "",
+      charCount: null,
+      extractedText: "",
+      extractTrimmed: false,
+      warnings: [],
+      pdfMismatch: false,
+    },
+    foundation: {
+      client: "",
+      englishRevision: "",
+      readers: ["field-technician", "maintenance-engineer"],
+      readerOther: "",
+      scopes: [],
+      scopeOther: "",
+      scopeNotes: "",
+    },
+    terms: {
+      rows: defaultExamples(),
+      examplesReviewed: false,
+      partCodeRule: "untranslated",
+      glossNotes: "",
+      acronymRule: "expand-first",
+      acronymCustom: "",
+      bilingual: "labels-only",
+      bilingualCustom: "",
+      hmi: "",
+      alarms: "",
+      spareParts: "",
+      conflicts: "",
+    },
+    numbers: {
+      customary: "parentheses",
+      spacing: "space",
+      thousands: "comma",
+      fahrenheit: "when-needed",
+      threadAck: false,
+      notes: "",
+    },
+    safety: {
+      harmMapAck: false,
+      noSilentAck: false,
+      lockoutWording: "",
+      storedEnergyNotes: "",
+      flags: [],
+      imperativeNotes: "",
+    },
+    syntax: {
+      actorStyle: "imperative",
+      actorNotes: "",
+      clauses: defaultClauses(),
+    },
+    layout: {
+      calloutLimit: "",
+      expansionNotes: DEFAULT_EXPANSION,
+      diagramMethod: "vector",
+      diagramNotes: "",
+      protectPlaceholders: true,
+      placeholderNotes: "",
+    },
+    workflow: {
+      tmNotes: DEFAULT_TM,
+      checks: defaultChecks(),
+      dnt: "",
+      terminologyOwner: "",
+      engineeringReviewer: "",
+      changelog: [],
+      pilot1: "",
+      pilot2: "",
+      edgeCases: "",
+      droppedRules: "",
+      draft: "",
+    },
+    review: {
+      manual: { labels: false, safetyShape: false, codes: false, readAloud: false, pilot: false },
+      notes: "",
+    },
+  };
+}
+
+function asString(value) {
+  return typeof value === "string" ? value : "";
+}
+
+function cleanId(value) {
+  return typeof value === "string" && value ? value : crypto.randomUUID();
+}
+
+function normalize(data) {
+  const base = defaultState();
+  const src = data && typeof data === "object" ? data : {};
+  base.updatedAt = asString(src.updatedAt);
+  if (src.stepConfirmed && typeof src.stepConfirmed === "object") {
+    for (const key of Object.keys(base.stepConfirmed)) base.stepConfirmed[key] = Boolean(src.stepConfirmed[key]);
+  }
+  const source = src.source && typeof src.source === "object" ? src.source : {};
+  base.source.fileName = asString(source.fileName);
+  base.source.lastAttachedName = asString(source.lastAttachedName);
+  base.source.machineModel = asString(source.machineModel);
+  base.source.chineseRevision = asString(source.chineseRevision);
+  base.source.pageCount = asString(source.pageCount);
+  base.source.pageCountDetected = typeof source.pageCountDetected === "number" ? source.pageCountDetected : null;
+  base.source.pageCountTouched = Boolean(source.pageCountTouched);
+  base.source.textKind = ["selectable", "scanned", "mixed", "unknown"].includes(source.textKind) ? source.textKind : "";
+  base.source.textKindDetected = asString(source.textKindDetected);
+  base.source.textKindTouched = Boolean(source.textKindTouched);
+  base.source.notes = asString(source.notes);
+  base.source.sizeBytes = typeof source.sizeBytes === "number" ? source.sizeBytes : null;
+  base.source.storedInBrowser = Boolean(source.storedInBrowser);
+  base.source.extractMessage = asString(source.extractMessage);
+  base.source.charCount = typeof source.charCount === "number" ? source.charCount : null;
+  base.source.extractedText = asString(source.extractedText).slice(0, 2000000);
+  base.source.extractTrimmed = Boolean(source.extractTrimmed);
+  base.source.warnings = Array.isArray(source.warnings) ? source.warnings.map(asString).filter(Boolean).slice(0, 50) : [];
+  base.source.pdfMismatch = Boolean(source.pdfMismatch);
+
+  const foundation = src.foundation && typeof src.foundation === "object" ? src.foundation : {};
+  base.foundation.client = asString(foundation.client);
+  base.foundation.englishRevision = asString(foundation.englishRevision);
+  base.foundation.readers = Array.isArray(foundation.readers) ? foundation.readers.filter((id) => READERS.some(([key]) => key === id)) : base.foundation.readers;
+  base.foundation.readerOther = asString(foundation.readerOther);
+  base.foundation.scopes = Array.isArray(foundation.scopes) ? foundation.scopes.filter((id) => SCOPES.some(([key]) => key === id)) : [];
+  base.foundation.scopeOther = asString(foundation.scopeOther);
+  base.foundation.scopeNotes = asString(foundation.scopeNotes);
+
+  const terms = src.terms && typeof src.terms === "object" ? src.terms : {};
+  if (Array.isArray(terms.rows)) {
+    base.terms.rows = terms.rows.slice(0, 500).filter((row) => row && typeof row === "object").map((row) => ({
+      id: cleanId(row.id),
+      example: Boolean(row.example),
+      zh: asString(row.zh),
+      en: asString(row.en),
+      avoid: asString(row.avoid),
+      notes: asString(row.notes),
+    }));
+  }
+  base.terms.examplesReviewed = Boolean(terms.examplesReviewed);
+  base.terms.partCodeRule = terms.partCodeRule === "gloss" ? "gloss" : "untranslated";
+  base.terms.glossNotes = asString(terms.glossNotes);
+  base.terms.acronymRule = ["expand-first", "no-expand", "custom"].includes(terms.acronymRule) ? terms.acronymRule : "expand-first";
+  base.terms.acronymCustom = asString(terms.acronymCustom);
+  base.terms.bilingual = ["none", "labels-only", "first-use", "custom"].includes(terms.bilingual) ? terms.bilingual : "labels-only";
+  base.terms.bilingualCustom = asString(terms.bilingualCustom);
+  base.terms.hmi = asString(terms.hmi);
+  base.terms.alarms = asString(terms.alarms);
+  base.terms.spareParts = asString(terms.spareParts);
+  base.terms.conflicts = asString(terms.conflicts);
+
+  const numbers = src.numbers && typeof src.numbers === "object" ? src.numbers : {};
+  base.numbers.customary = numbers.customary === "never" ? "never" : "parentheses";
+  base.numbers.spacing = numbers.spacing === "nospace" ? "nospace" : "space";
+  base.numbers.thousands = numbers.thousands === "none" ? "none" : "comma";
+  base.numbers.fahrenheit = numbers.fahrenheit === "never" ? "never" : "when-needed";
+  base.numbers.threadAck = Boolean(numbers.threadAck);
+  base.numbers.notes = asString(numbers.notes);
+
+  const safety = src.safety && typeof src.safety === "object" ? src.safety : {};
+  base.safety.harmMapAck = Boolean(safety.harmMapAck);
+  base.safety.noSilentAck = Boolean(safety.noSilentAck);
+  base.safety.lockoutWording = asString(safety.lockoutWording);
+  base.safety.storedEnergyNotes = asString(safety.storedEnergyNotes);
+  base.safety.imperativeNotes = asString(safety.imperativeNotes);
+  base.safety.flags = Array.isArray(safety.flags) ? safety.flags.slice(0, 200).filter((row) => row && typeof row === "object").map((row) => ({
+    id: cleanId(row.id),
+    page: asString(row.page),
+    sourceText: asString(row.sourceText),
+    issue: asString(row.issue),
+  })) : [];
+
+  const syntax = src.syntax && typeof src.syntax === "object" ? src.syntax : {};
+  base.syntax.actorStyle = syntax.actorStyle === "role" ? "role" : "imperative";
+  base.syntax.actorNotes = asString(syntax.actorNotes);
+  if (Array.isArray(syntax.clauses)) {
+    base.syntax.clauses = syntax.clauses.slice(0, 100).filter((row) => row && typeof row === "object").map((row) => ({
+      id: cleanId(row.id),
+      kind: ["sign-off", "disclaimer", "warranty"].includes(row.kind) ? row.kind : "sign-off",
+      name: asString(row.name),
+      text: asString(row.text),
+      approved: Boolean(row.approved),
+    }));
+  }
+
+  const layout = src.layout && typeof src.layout === "object" ? src.layout : {};
+  base.layout.calloutLimit = asString(layout.calloutLimit);
+  if (typeof layout.expansionNotes === "string") base.layout.expansionNotes = layout.expansionNotes;
+  base.layout.diagramMethod = ["vector", "overlay", "legend"].includes(layout.diagramMethod) ? layout.diagramMethod : "vector";
+  base.layout.diagramNotes = asString(layout.diagramNotes);
+  base.layout.protectPlaceholders = layout.protectPlaceholders === false ? false : true;
+  base.layout.placeholderNotes = asString(layout.placeholderNotes);
+
+  const workflow = src.workflow && typeof src.workflow === "object" ? src.workflow : {};
+  if (typeof workflow.tmNotes === "string") base.workflow.tmNotes = workflow.tmNotes;
+  base.workflow.checks = mergeChecks(workflow.checks);
+  base.workflow.dnt = asString(workflow.dnt);
+  base.workflow.terminologyOwner = asString(workflow.terminologyOwner);
+  base.workflow.engineeringReviewer = asString(workflow.engineeringReviewer);
+  base.workflow.changelog = Array.isArray(workflow.changelog) ? workflow.changelog.slice(0, 200).filter((row) => row && typeof row === "object").map((row) => ({
+    id: cleanId(row.id),
+    englishRevision: asString(row.englishRevision),
+    date: asString(row.date),
+    chineseRevision: asString(row.chineseRevision),
+    machineModel: asString(row.machineModel),
+    change: asString(row.change),
+    who: asString(row.who),
+  })) : [];
+  base.workflow.pilot1 = asString(workflow.pilot1);
+  base.workflow.pilot2 = asString(workflow.pilot2);
+  base.workflow.edgeCases = asString(workflow.edgeCases);
+  base.workflow.droppedRules = asString(workflow.droppedRules);
+  base.workflow.draft = asString(workflow.draft).slice(0, 200000);
+
+  const review = src.review && typeof src.review === "object" ? src.review : {};
+  const manual = review.manual && typeof review.manual === "object" ? review.manual : {};
+  for (const [key] of MANUAL_CHECKS) base.review.manual[key] = Boolean(manual[key]);
+  base.review.notes = asString(review.notes);
+  return base;
+}
+
+function mergeChecks(incoming) {
+  const defaults = defaultChecks();
+  if (!Array.isArray(incoming)) return defaults;
+  const byId = new Map(incoming.filter((item) => item && item.id).map((item) => [item.id, item]));
+  return defaults.map((item) => ({ ...item, on: byId.has(item.id) ? Boolean(byId.get(item.id).on) : item.on }));
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const data = JSON.parse(raw);
+    if (!data || data.app !== "us-manual-stylebook" || (data.version && data.version !== 1)) return defaultState();
+    return normalize(data);
+  } catch {
+    return defaultState();
+  }
+}
+
+function scheduleSave() {
+  setSaveStatus("Saving…");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(persistNow, 250);
+}
+
+function persistNow() {
+  clearTimeout(saveTimer);
+  saveTimer = 0;
+  state.updatedAt = new Date().toISOString();
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    state.source.extractTrimmed = false;
+    setSaveStatus("Saved in this browser.");
+  } catch {
+    try {
+      const copy = structuredClone(state);
+      copy.source.extractedText = "";
+      copy.source.extractTrimmed = true;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
+      state.source.extractTrimmed = true;
+      idbSet("extracted-text", { text: state.source.extractedText, storedAt: state.updatedAt }).catch(() => {});
+      setSaveStatus("Saved in this browser. The extracted text is too large for the main save slot. It stays in this browser, and a project file includes it.");
+    } catch {
+      setSaveStatus("Could not save in this browser. Export a project file now.");
+    }
+  }
+}
+
+function setSaveStatus(text) {
+  const node = document.getElementById("save-status");
+  if (node) node.textContent = text;
+}
+
+function setText(id, text) {
+  const node = document.getElementById(id);
+  if (node) node.textContent = text;
+}
+
+function openDb() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains(DB_STORE)) request.result.createObjectStore(DB_STORE);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function idbGet(key) {
+  return openDb().then((db) => new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = (fn, value) => {
+      if (settled) return;
+      settled = true;
+      fn(value);
+    };
+    const tx = db.transaction(DB_STORE, "readonly");
+    const request = tx.objectStore(DB_STORE).get(key);
+    request.onsuccess = () => finish(resolve, request.result);
+    request.onerror = () => finish(reject, request.error);
+    tx.oncomplete = () => db.close();
+    tx.onerror = () => {
+      finish(reject, tx.error);
+      db.close();
+    };
+  }));
+}
+
+function idbSet(key, value) {
+  return openDb().then((db) => new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    tx.objectStore(DB_STORE).put(value, key);
+    tx.oncomplete = () => {
+      db.close();
+      resolve();
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error);
+    };
+  }));
+}
+
+function idbDelete(key) {
+  return openDb().then((db) => new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    tx.objectStore(DB_STORE).delete(key);
+    tx.oncomplete = () => {
+      db.close();
+      resolve();
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error);
+    };
+  }));
+}
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  if (attrs) {
+    for (const [key, value] of Object.entries(attrs)) {
+      if (value == null || value === false) continue;
+      if (key === "class") node.className = value;
+      else if (key === "value" || key === "checked" || key === "htmlFor") node[key] = value;
+      else if (typeof value === "boolean") node.setAttribute(key, "");
+      else node.setAttribute(key, String(value));
+    }
+  }
+  for (const child of children.flat()) {
+    if (child == null || child === false) continue;
+    node.append(child.nodeType ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+function fieldBlock(id, label, control, hint) {
+  const wrap = el("div", { class: "field" });
+  wrap.append(el("label", { for: id }, label));
+  wrap.append(control);
+  if (hint) {
+    const hintId = id + "-hint";
+    wrap.append(el("p", { class: "hint", id: hintId }, hint));
+    control.setAttribute("aria-describedby", hintId);
+  }
+  return wrap;
+}
+
+function textField(id, labelText, path, value, opts = {}) {
+  const input = el("input", {
+    id,
+    type: opts.type || "text",
+    value: value || "",
+    autocomplete: opts.autocomplete || null,
+    inputmode: opts.inputmode || null,
+    spellcheck: opts.spellcheck === false ? "false" : null,
+  });
+  input.dataset.path = path;
+  if (opts.lang) input.lang = opts.lang;
+  return fieldBlock(id, labelText, input, opts.hint);
+}
+
+function areaField(id, labelText, path, value, hint) {
+  const area = el("textarea", { id, value: value || "" });
+  area.dataset.path = path;
+  return fieldBlock(id, labelText, area, hint);
+}
+
+function radios(legend, path, name, options, current) {
+  const fs = el("fieldset", { class: "choices" });
+  fs.append(el("legend", {}, legend));
+  for (const opt of options) {
+    const id = name + "-" + opt.value;
+    const input = el("input", { type: "radio", id, name, value: opt.value, checked: current === opt.value });
+    input.dataset.path = path;
+    const span = el("span");
+    span.append(document.createTextNode(opt.label));
+    if (opt.hint) span.append(document.createTextNode(" "), el("span", { class: "hint" }, opt.hint));
+    fs.append(el("label", { class: "choice", for: id }, input, span));
+  }
+  return fs;
+}
+
+function checkGroup(legend, path, options, selected) {
+  const fs = el("fieldset", { class: "choices" });
+  fs.append(el("legend", {}, legend));
+  for (const [value, labelText] of options) {
+    const id = path.replace(/\./g, "-") + "-" + value;
+    const input = el("input", { type: "checkbox", id, value, checked: selected.includes(value) });
+    input.dataset.group = path;
+    fs.append(el("label", { class: "choice", for: id }, input, el("span", {}, labelText)));
+  }
+  return fs;
+}
+
+function ackBox(id, path, labelText) {
+  const input = el("input", { type: "checkbox", id, checked: Boolean(getPath(state, path)) });
+  input.dataset.path = path;
+  return el("label", { class: "check", for: id }, input, el("span", {}, labelText));
+}
+
+function confirmBox(stepId, labelText) {
+  const id = "confirm-" + stepId;
+  const input = el("input", { type: "checkbox", id, checked: Boolean(state.stepConfirmed[stepId]) });
+  input.dataset.path = "stepConfirmed." + stepId;
+  return el("label", { class: "check confirm", for: id }, input, el("span", {}, labelText));
+}
+
+function banner(title, ...parts) {
+  const box = el("div", { class: "banner", role: "note" });
+  const p = el("p");
+  p.append(el("strong", {}, title + ". "));
+  for (const part of parts.flat()) p.append(part && part.nodeType ? part : document.createTextNode(String(part)));
+  box.append(p);
+  return box;
+}
+
+function zh(text) {
+  return el("span", { lang: "zh-Hans" }, text);
+}
+
+function codeFigure(id, caption, codeText) {
+  const pre = el("pre", { tabindex: "0", role: "region", "aria-labelledby": id });
+  pre.append(el("code", {}, codeText));
+  return el("figure", {}, el("figcaption", { id }, caption), pre);
+}
+
+function stepTitle(text) {
+  const heading = el("h1", { id: "step-title" }, text);
+  heading.tabIndex = -1;
+  return heading;
+}
+
+function stepNav() {
+  const index = STEPS.findIndex((step) => step.id === currentStep);
+  const bar = el("div", { class: "step-nav" });
+  if (index > 0) bar.append(el("button", { type: "button", "data-action": "prev" }, "Back"));
+  else bar.append(el("span", {}));
+  if (index < STEPS.length - 1) bar.append(el("button", { type: "button", class: "primary", "data-action": "next" }, "Next"));
+  return bar;
+}
+
+function getPath(obj, path) {
+  return path.split(".").reduce((cur, key) => (cur == null ? cur : cur[key]), obj);
+}
+
+function setPath(obj, path, value) {
+  const parts = path.split(".");
+  let cur = obj;
+  for (let i = 0; i < parts.length - 1; i++) cur = cur[parts[i]];
+  cur[parts[parts.length - 1]] = value;
+}
+
+function todayISO() {
+  const date = new Date();
+  return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+}
+
+function formatBytes(size) {
+  if (size == null) return "";
+  if (size < 1024) return size + " bytes";
+  if (size < 1048576) return (size / 1024).toFixed(1) + " KB";
+  return (size / 1048576).toFixed(1) + " MB";
+}
+
+function pdfMetaText() {
+  if (!state.source.fileName && !pdfBlob) return "No PDF is attached. You can still type the file name.";
+  const name = state.source.fileName || "Attached PDF";
+  const size = state.source.sizeBytes != null ? " (" + formatBytes(state.source.sizeBytes) + ")" : "";
+  let store = "No copy is stored in this browser.";
+  if (pdfBlob && state.source.storedInBrowser) store = "A copy is stored in this browser.";
+  else if (pdfBlob) store = "Open for this session only. This browser did not keep a copy.";
+  return name + size + ". " + store;
+}
+
+function renderSource() {
+  const mismatch = state.source.pdfMismatch
+    ? banner("Different PDF", "The project file names a different PDF than the copy stored in this browser. Remove the stored PDF if it belongs to another manual.")
+    : null;
+  const picker = el("label", { class: "file-picker" });
+  picker.append(
+    el("input", { type: "file", id: "pdf-file", accept: "application/pdf,.pdf" }),
+    el("span", {}, "Choose the Chinese PDF. You can also drop it anywhere on this page."),
+  );
+  const actions = el("div", { class: "export-bar" });
+  actions.append(
+    el("button", { type: "button", "data-action": "extract-again" }, "Read the text again"),
+    el("button", { type: "button", "data-action": "show-pdf" }, "Show the PDF beside the form"),
+    el("button", { type: "button", "data-action": "export-text" }, "Download extracted text"),
+    el("button", { type: "button", class: "danger", "data-action": "remove-pdf" }, "Remove the stored PDF"),
+  );
+  const kind = radios("Is the text selectable?", "source.textKind", "textKind", [
+    { value: "selectable", label: "Selectable text" },
+    { value: "scanned", label: "Scanned images" },
+    { value: "mixed", label: "Mixed" },
+    { value: "unknown", label: "Not sure yet" },
+  ], state.source.textKind);
+  return [
+    stepTitle("Source PDF"),
+    el("p", {}, "The manuals arrive from China as PDF files. Record the file before you write rules. The English revision has to point at this Chinese file."),
+    banner("Offline", "The PDF stays on this computer. It is not uploaded. A scanned PDF has no text to extract. This app does not use an online OCR service."),
+    el("p", {}, "If the words are selectable, this page can extract them for reference while you fill the stylebook. If the PDF is a scan, type or paste the terms you find. Protected PDFs need an unprotected copy."),
+    picker,
+    el("p", { id: "pdf-meta" }, pdfMetaText()),
+    mismatch,
+    el("p", { id: "extract-status", role: "status" }, state.source.extractMessage || "No text has been read yet."),
+    el("p", { id: "extract-extra", class: "hint" }, extractExtraText()),
+    actions,
+    textField("file-name", "PDF file name", "source.fileName", state.source.fileName, { spellcheck: false, hint: "Use the file name as it arrived, even if you do not attach the file." }),
+    textField("machine-model", "Machine model", "source.machineModel", state.source.machineModel, { spellcheck: false, hint: "The same model is used on the Foundation step and in the change log." }),
+    textField("chinese-revision", "Chinese revision", "source.chineseRevision", state.source.chineseRevision, { spellcheck: false, hint: "The revision printed on the Chinese source." }),
+    textField("page-count", "Page count", "source.pageCount", state.source.pageCount, { inputmode: "numeric", hint: "Fill this if you know it. A readable PDF can fill it in." }),
+    kind,
+    areaField("source-notes", "Notes about this file", "source.notes", state.source.notes, "Missing pages, a scan mixed with text, or a file that does not match the model."),
+    confirmBox("source", "I have recorded this PDF."),
+    stepNav(),
+  ];
+}
+
+function extractExtraText() {
+  const bits = [];
+  if (state.source.pageCountDetected) bits.push("Detected page count: " + state.source.pageCountDetected);
+  if (state.source.charCount) bits.push(state.source.charCount + " characters of text");
+  if (state.source.warnings.length) bits.push(state.source.warnings.join(" "));
+  return bits.join(". ");
+}
+
+function renderFoundation() {
+  const spelling = el("p", {}, "English for this project: US English. Spelling examples: color, labeled, center, toward, gray. Use the serial comma.");
+  return [
+    stepTitle("Foundation"),
+    el("p", {}, "Record who the manual is for, which machine it covers, and which revisions match."),
+    el("h2", {}, "Base references"),
+    el("p", {}, "Use these for this machinery. They are the base for the manual."),
+    standardsList(),
+    spelling,
+    textField("client", "Client", "foundation.client", state.foundation.client, { autocomplete: "organization" }),
+    textField("model-foundation", "Machine model", "source.machineModel", state.source.machineModel, { spellcheck: false, hint: "Same model as on the Source PDF step." }),
+    textField("zh-rev-foundation", "Chinese source revision", "source.chineseRevision", state.source.chineseRevision, { spellcheck: false }),
+    textField("en-rev", "English revision", "foundation.englishRevision", state.foundation.englishRevision, { spellcheck: false, hint: "This English revision is for this machine model and this Chinese revision only." }),
+    checkGroup("Readers", "foundation.readers", READERS, state.foundation.readers),
+    textField("reader-other", "Other reader", "foundation.readerOther", state.foundation.readerOther, { hint: "Fill this in if you check Other. If two people use the manual, name the person who will use it under time pressure, and write the second reader here." }),
+    checkGroup("Scope", "foundation.scopes", SCOPES, state.foundation.scopes),
+    textField("scope-other", "Other scope", "foundation.scopeOther", state.foundation.scopeOther),
+    areaField("scope-notes", "Scope notes", "foundation.scopeNotes", state.foundation.scopeNotes, "Which manuals this stylebook covers, if there are several."),
+    confirmBox("foundation", "I have recorded the foundation."),
+    stepNav(),
+  ];
+}
+
+function standardsList() {
+  const dl = el("dl", { class: "standards" });
+  for (const [name, text] of STANDARDS) dl.append(el("dt", {}, name), el("dd", {}, text));
+  return dl;
+}
+
+function renderTerms() {
+  const table = el("table");
+  table.append(el("caption", {}, "Project terms. Example rows are not a client glossary."));
+  const head = el("thead");
+  head.append(el("tr", {},
+    el("th", { scope: "col" }, "Source (ZH)"),
+    el("th", { scope: "col" }, "Approved (EN)"),
+    el("th", { scope: "col" }, "Do not use"),
+    el("th", { scope: "col" }, "Context / notes"),
+    el("th", { scope: "col" }, "Row"),
+    el("th", { scope: "col" }, "Actions"),
+  ));
+  const body = el("tbody", { id: "term-body" });
+  for (const row of state.terms.rows) body.append(renderTermRow(row));
+  table.append(head, body);
+  return [
+    stepTitle("Termbase"),
+    el("p", {}, "Approve the English names this project will use. Keep the list short and real."),
+    banner("Examples only", "The starter rows show ambiguous Chinese words. They are not a client glossary. Delete them, or replace them with terms from the manual you are working on."),
+    el("p", { id: "term-count" }, termCountText()),
+    el("div", { class: "table-scroll", tabindex: "0", role: "region", "aria-label": "Termbase" }, table),
+    el("button", { type: "button", id: "add-term", "data-action": "add-term" }, "Add a project term"),
+    el("h2", {}, "Part codes, SKUs, model numbers, silkscreen labels, and error codes"),
+    el("p", {}, "Leave the code as it is printed on the machine. Do not translate it. A gloss, if you use one, comes after the code and does not replace it. Shape of a gloss: E-204 feed fault."),
+    radios("Rule for this project", "terms.partCodeRule", "partCodeRule", [
+      { value: "untranslated", label: "Leave them untranslated. Do not add a gloss." },
+      { value: "gloss", label: "Leave them untranslated, and add a short English gloss when the reader needs it." },
+    ], state.terms.partCodeRule),
+    areaField("gloss-notes", "How glosses should look", "terms.glossNotes", state.terms.glossNotes),
+    el("h2", {}, "Acronyms"),
+    radios("Acronym rule", "terms.acronymRule", "acronymRule", [
+      { value: "expand-first", label: "Expand on first use in each manual, then use the short form.", hint: "Example: variable-frequency drive (VFD)." },
+      { value: "no-expand", label: "Do not expand. Use the short form only." },
+      { value: "custom", label: "Custom rule. Describe it below." },
+    ], state.terms.acronymRule),
+    areaField("acronym-custom", "Custom acronym rule", "terms.acronymCustom", state.terms.acronymCustom),
+    el("h2", {}, "Chinese in parentheses"),
+    radios("Bilingual pairs", "terms.bilingual", "bilingual", [
+      { value: "none", label: "English only. No Chinese in parentheses." },
+      { value: "labels-only", label: "Chinese in parentheses only for a word that still appears on the machine, the HMI, or a label.", hint: "Example: feed hopper (进料斗)." },
+      { value: "first-use", label: "Chinese in parentheses on first use of every approved term." },
+      { value: "custom", label: "Custom rule. Describe it below." },
+    ], state.terms.bilingual),
+    areaField("bilingual-custom", "Custom bilingual rule", "terms.bilingualCustom", state.terms.bilingualCustom),
+    el("h2", {}, "Names that must match"),
+    el("p", {}, "Use the same English name as the HMI or control screen, the alarm list, and the spare-parts list. If they disagree, record the conflict. Do not invent a fourth name."),
+    areaField("hmi-notes", "Names on the HMI or control screen", "terms.hmi", state.terms.hmi),
+    areaField("alarm-notes", "Names on the alarm list", "terms.alarms", state.terms.alarms),
+    areaField("parts-notes", "Names on the spare-parts list", "terms.spareParts", state.terms.spareParts),
+    areaField("conflict-notes", "Conflicts between those lists", "terms.conflicts", state.terms.conflicts),
+    ackBox("examples-reviewed", "terms.examplesReviewed", "I have reviewed the example rows. I know they are not this client's glossary."),
+    el("p", {}, "The do-not-translate list is on the Workflow step. The draft checker there uses that list and the Do not use column."),
+    el("button", { type: "button", "data-action": "goto", "data-step": "workflow" }, "Go to the do-not-translate list"),
+    confirmBox("terms", "I have recorded the termbase rules."),
+    stepNav(),
+  ];
+}
+
+function termCountText() {
+  const examples = state.terms.rows.filter((row) => row.example).length;
+  const projects = state.terms.rows.length - examples;
+  return projects + " project " + (projects === 1 ? "term" : "terms") + ", " + examples + " example " + (examples === 1 ? "row" : "rows") + ".";
+}
+
+function renderTermRow(row) {
+  const tr = el("tr", { class: row.example ? "example" : "" });
+  tr.dataset.id = row.id;
+  tr.append(
+    termCell(row, "zh", "Source Chinese", false, "zh-Hans"),
+    termCell(row, "en", "Approved English", false, ""),
+    termCell(row, "avoid", "Do not use", false, ""),
+    termCell(row, "notes", "Context and notes", true, ""),
+    termBadge(row),
+    termActions(row),
+  );
+  return tr;
+}
+
+function termCell(row, field, labelText, area, lang) {
+  const control = area
+    ? el("textarea", { value: row[field] || "", "aria-label": labelText })
+    : el("input", { type: "text", value: row[field] || "", "aria-label": labelText, spellcheck: "false" });
+  control.dataset.list = "terms.rows";
+  control.dataset.row = row.id;
+  control.dataset.field = field;
+  if (lang) control.lang = lang;
+  return el("td", {}, control);
+}
+
+function termBadge(row) {
+  return el("td", {}, el("span", { class: "badge", "data-badge": row.id }, row.example ? "Example" : "Project term"));
+}
+
+function termActions(row) {
+  const box = el("div", { class: "row-actions" });
+  if (row.example) box.append(el("button", { type: "button", "data-action": "promote-term", "data-id": row.id }, "Mark as a project term"));
+  box.append(el("button", { type: "button", "data-action": "delete-term", "data-id": row.id }, "Delete row"));
+  return el("td", {}, box);
+}
+
+function renderNumbers() {
+  const rules = el("ul");
+  for (const rule of numberRules()) rules.append(el("li", {}, rule));
+  return [
+    stepTitle("Numbers and units"),
+    el("p", {}, "These machines are built and serviced in metric. Keep metric as the primary unit."),
+    banner("Do not convert", "Do not convert thread sizes or part specifications. A thread such as M8×1.25 stays M8×1.25. A bearing number, a fit, and a spec printed on the part stay as written."),
+    ackBox("thread-ack", "numbers.threadAck", "I will not convert thread sizes or part specifications."),
+    radios("US customary units", "numbers.customary", "customary", [
+      { value: "parentheses", label: "Add US customary units in parentheses only where a US technician needs them." },
+      { value: "never", label: "Do not add US customary units." },
+    ], state.numbers.customary),
+    radios("Space between a number and a unit", "numbers.spacing", "spacing", [
+      { value: "space", label: "Use a space: 10 mm, 24 V, 50 Hz." },
+      { value: "nospace", label: "No space: 10mm, 24V, 50Hz." },
+    ], state.numbers.spacing),
+    radios("Thousands", "numbers.thousands", "thousands", [
+      { value: "comma", label: "Use a comma: 12,500." },
+      { value: "none", label: "Do not use a thousands separator: 12500." },
+    ], state.numbers.thousands),
+    radios("Fahrenheit", "numbers.fahrenheit", "fahrenheit", [
+      { value: "when-needed", label: "Add °F in parentheses only where a US technician needs it." },
+      { value: "never", label: "Do not add Fahrenheit." },
+    ], state.numbers.fahrenheit),
+    el("h2", {}, "Notation to follow"),
+    rules,
+    el("h2", {}, "Sample"),
+    el("p", { id: "number-sample" }, numberSampleText()),
+    areaField("number-notes", "Exceptions", "numbers.notes", state.numbers.notes, "Write an exception only when the machine or the plant requires it."),
+    confirmBox("numbers", "I have confirmed the number and unit rules."),
+    stepNav(),
+  ];
+}
+
+function unitSpace() {
+  return state.numbers.spacing === "space" ? " " : "";
+}
+
+function numberRules() {
+  const sp = unitSpace();
+  const temp = state.numbers.fahrenheit === "never"
+    ? "Write temperature as 80" + sp + "°C. Do not add Fahrenheit."
+    : "Write temperature as 80" + sp + "°C. Add Fahrenheit in parentheses only where a US technician needs it: 80" + sp + "°C (176" + sp + "°F).";
+  return [
+    customarySentence(),
+    "Do not convert thread sizes or part specifications.",
+    state.numbers.spacing === "space"
+      ? "Put a space between a number and its unit: 10 mm, 24 V, 50 Hz. Percent stays 10%."
+      : "Do not put a space between a number and its unit: 10mm, 24V. Percent stays 10%.",
+    "Use a period as the decimal mark: 3.5 mm. Do not use a comma as the decimal mark.",
+    state.numbers.thousands === "comma" ? "Use a comma as the thousands separator: 12,500." : "Do not use a thousands separator: 12500.",
+    temp,
+    "Write a tolerance as 10" + sp + "mm ± 0.2" + sp + "mm.",
+    "Write a range with the word to: 10" + sp + "mm to 20" + sp + "mm. Do not write 10-20mm.",
+    "In a sentence, write a date as March 17, 2026.",
+    "On a plate, in a file name, and in the revision block, write a date as 2026-03-17.",
+    "Write a date range as March 17 to March 20, 2026, or 2026-03-17 to 2026-03-20.",
+  ];
+}
+
+function numberSampleText() {
+  const sp = unitSpace();
+  const inch = state.numbers.customary === "never" ? "" : " (0.39" + sp + "in)";
+  const degF = state.numbers.fahrenheit === "never" ? "" : " (176" + sp + "°F)";
+  const thou = state.numbers.thousands === "comma" ? "12,500" : "12500";
+  return "Gap: 10" + sp + "mm" + inch + ". Speed: " + thou + sp + "r/min. Thread M8×1.25 stays M8×1.25. Temperature: 80" + sp + "°C" + degF + ". Tolerance: 10" + sp + "mm ± 0.2" + sp + "mm. Range: 10" + sp + "mm to 20" + sp + "mm. Sentence date: March 17, 2026. Plate date: 2026-03-17.";
+}
+
+function customarySentence() {
+  if (state.numbers.customary === "never") return "Do not add US customary units.";
+  return "Keep SI or metric as the primary unit. Add US customary units in parentheses only where a US technician needs them.";
+}
+
+function renderSafety() {
+  const intro = el("p");
+  intro.append(
+    "Do not pick the signal word by translating ",
+    zh("注意"), ", ", zh("警告"), ", ", zh("小心"), ", or ", zh("危险"),
+    ". Those words do not line up with NOTICE, WARNING, CAUTION, and DANGER. Read the harm, then pick the signal word. If the source does not say what the harm is, flag it. Do not guess.",
+  );
+  const signals = el("ul", { class: "signals" });
+  for (const [word, kind, meaning] of SIGNALS) {
+    signals.append(el("li", { class: "signal " + kind }, el("strong", {}, word), meaning));
+  }
+  const flags = el("div", { id: "flag-list" });
+  for (const flag of state.safety.flags) flags.append(renderFlag(flag));
+  return [
+    stepTitle("Safety"),
+    el("p", {}, "Choose the signal word from the harm. A safety message has to say the hazard, how to avoid it, and the consequence if it is ignored."),
+    intro,
+    signals,
+    el("h2", {}, "Shape of a safety message"),
+    codeFigure("safety-shape", "Shape only. Do not copy this into a manual unless it is true for that machine.", "WARNING — Crushing hazard. Keep hands out of the closing chamber. Death or serious injury could result."),
+    el("h2", {}, "Imperatives"),
+    el("p", {}, "Use a direct imperative when the reader does the action."),
+    codeFigure("imperative-good", "Use this shape", "Disconnect power before removing the cover."),
+    codeFigure("imperative-avoid", "Avoid this shape", "It is recommended that power be disconnected prior to cover removal."),
+    areaField("imperative-notes", "Imperative notes", "safety.imperativeNotes", state.safety.imperativeNotes),
+    el("h2", {}, "Lockout and stored energy"),
+    el("p", {}, "Record the wording this plant uses for lockout/tagout. Include stored energy, not only the electrical disconnect. Stored energy includes hydraulic pressure, parts held up by gravity, and springs. US plants often follow OSHA lockout/tagout, 29 CFR 1910.147. Use the plant's own words."),
+    areaField("lockout-wording", "Plant lockout wording", "safety.lockoutWording", state.safety.lockoutWording),
+    areaField("stored-energy", "Stored energy on this machine", "safety.storedEnergyNotes", state.safety.storedEnergyNotes, "Name the sources the procedure has to cover: hydraulics, gravity, springs, and any other source the plant names."),
+    el("h2", {}, "Unclear or missing hazards"),
+    el("p", {}, "Do not add a safety claim the Chinese source does not make. Do not drop a safety claim it does make. If the source is unclear, or a hazard is missing, flag it for the engineering reviewer."),
+    flags,
+    el("button", { type: "button", id: "add-flag", "data-action": "add-flag" }, "Add a hazard flag"),
+    ackBox("harm-ack", "safety.harmMapAck", "I will not map 注意, 警告, 小心, or 危险 to a signal word by the Chinese word alone."),
+    ackBox("silent-ack", "safety.noSilentAck", "I will not add or drop a safety claim in silence. Unclear hazards go to the engineering reviewer."),
+    confirmBox("safety", "I have recorded the safety rules."),
+    stepNav(),
+  ];
+}
+
+function renderFlag(flag) {
+  const fs = el("fieldset", { class: "card" });
+  fs.dataset.id = flag.id;
+  fs.append(el("legend", {}, "Hazard flag"));
+  fs.append(boundInput("safety.flags", flag, "page", "Page or location", {}));
+  fs.append(boundInput("safety.flags", flag, "sourceText", "What the Chinese source says, or what it omits", { area: true, lang: "zh-Hans" }));
+  fs.append(boundInput("safety.flags", flag, "issue", "Why an engineer has to review it", { area: true }));
+  fs.append(el("button", { type: "button", "data-action": "delete-flag", "data-id": flag.id }, "Delete flag"));
+  return fs;
+}
+
+function renderSyntax() {
+  const list = el("div", { id: "clause-list" });
+  for (const clause of state.syntax.clauses) list.append(renderClause(clause));
+  return [
+    stepTitle("Syntax"),
+    el("p", {}, "Write steps a technician can follow while standing at the machine."),
+    el("h2", {}, "Stacked modifiers"),
+    el("p", {}, "Break a long noun stack into short steps led by a verb, or into bullets. One action per step."),
+    codeFigure("stack-before", "Before", "Complete the main hydraulic pump motor overload protection parameter setting confirmation."),
+    codeFigure("stack-after", "After", "1. Open the motor protection settings.\n2. Confirm the overload parameter.\n3. Save the setting."),
+    el("h2", {}, "Who does the action"),
+    el("p", {}, "If the Chinese sentence leaves out who acts, use a direct imperative when the reader acts. Name the role when someone else acts."),
+    radios("Default for this project", "syntax.actorStyle", "actorStyle", [
+      { value: "imperative", label: "Direct imperative.", hint: "Disconnect power before removing the cover." },
+      { value: "role", label: "Name the role when the actor could be confused.", hint: "The electrician disconnects power. Then you remove the cover." },
+    ], state.syntax.actorStyle),
+    areaField("actor-notes", "Exceptions", "syntax.actorNotes", state.syntax.actorNotes),
+    el("h2", {}, "Sign-offs, disclaimers, and warranty"),
+    banner("Approval", "Warranty and disclaimer wording needs approval from the manufacturer or counsel before you use it in a manual. A checked box is your record that this approval happened. This app does not grant it."),
+    list,
+    el("button", { type: "button", id: "add-clause", "data-action": "add-clause" }, "Add a clause"),
+    confirmBox("syntax", "I have recorded the syntax rules."),
+    stepNav(),
+  ];
+}
+
+function renderClause(clause) {
+  const fs = el("fieldset", { class: "card" });
+  fs.dataset.id = clause.id;
+  fs.append(el("legend", {}, clause.name.trim() || "Clause"));
+  fs.append(kindSelect(clause));
+  fs.append(boundInput("syntax.clauses", clause, "name", "Name", {}));
+  fs.append(boundInput("syntax.clauses", clause, "text", "Wording", { area: true }));
+  const approved = el("input", { type: "checkbox", id: "approved-" + clause.id, checked: clause.approved });
+  approved.dataset.list = "syntax.clauses";
+  approved.dataset.row = clause.id;
+  approved.dataset.field = "approved";
+  const approvalLabel = clause.kind === "sign-off"
+    ? "Approved for this project"
+    : "Manufacturer or counsel has approved this wording";
+  fs.append(el("label", { class: "check", for: "approved-" + clause.id }, approved, el("span", {}, approvalLabel)));
+  fs.append(el("button", { type: "button", "data-action": "delete-clause", "data-id": clause.id }, "Delete clause"));
+  return fs;
+}
+
+function kindSelect(clause) {
+  const select = el("select", { id: "kind-" + clause.id });
+  select.dataset.list = "syntax.clauses";
+  select.dataset.row = clause.id;
+  select.dataset.field = "kind";
+  for (const [value, labelText] of [["sign-off", "Sign-off"], ["disclaimer", "Disclaimer"], ["warranty", "Warranty"]]) {
+    select.append(el("option", { value, selected: clause.kind === value }, labelText));
+  }
+  return fieldBlock("kind-" + clause.id, "Kind", select);
+}
+
+function renderLayout() {
+  return [
+    stepTitle("Layout and graphics"),
+    el("p", {}, "English takes more room than the Chinese label. Decide how figures and callouts will carry the English."),
+    areaField("expansion-notes", "Text expansion", "layout.expansionNotes", state.layout.expansionNotes),
+    textField("callout-limit", "Maximum characters in a callout", "layout.calloutLimit", state.layout.calloutLimit, { inputmode: "numeric", hint: "Leave this blank if you do not know the limit yet." }),
+    radios("Diagram labels", "layout.diagramMethod", "diagramMethod", [
+      { value: "vector", label: "Replace the words in the vector artwork.", hint: "Use this when the art file is editable." },
+      { value: "overlay", label: "Place an English overlay and keep the artwork." },
+      { value: "legend", label: "Leave the Chinese on the figure and add a numbered legend." },
+    ], state.layout.diagramMethod),
+    areaField("diagram-notes", "Diagram exceptions", "layout.diagramNotes", state.layout.diagramNotes),
+    el("h2", {}, "Text that must not change"),
+    el("ul", {},
+      el("li", {}, "Commands and markup stay exactly as written."),
+      el("li", {}, "Placeholders such as ", el("code", {}, "%s"), " and ", el("code", {}, "{id}"), " stay exactly as written."),
+      el("li", {}, "Do not translate the word inside a placeholder."),
+    ),
+    ackBox("protect-placeholders", "layout.protectPlaceholders", "This project treats placeholders, commands, and markup as do-not-translate."),
+    areaField("placeholder-notes", "Placeholder notes", "layout.placeholderNotes", state.layout.placeholderNotes),
+    confirmBox("layout", "I have recorded the layout rules."),
+    stepNav(),
+  ];
+}
+
+function renderWorkflow() {
+  const logs = el("div", { id: "log-list" });
+  for (const row of state.workflow.changelog) logs.append(renderLog(row));
+  return [
+    stepTitle("Workflow"),
+    el("p", {}, "Name the people who can approve a term or a safety sentence. Keep a change log. Try the rules on one or two real manuals before you lock them. Drop a rule that slows drafting and does not make the English clearer."),
+    el("p", {}, "Each English revision in the change log names the Chinese revision and the machine model."),
+    textField("term-owner", "Terminology owner", "workflow.terminologyOwner", state.workflow.terminologyOwner, { autocomplete: "name" }),
+    textField("eng-reviewer", "Engineering reviewer", "workflow.engineeringReviewer", state.workflow.engineeringReviewer, { autocomplete: "name" }),
+    areaField("tm-notes", "Translation memory", "workflow.tmNotes", state.workflow.tmNotes),
+    renderChecks(),
+    el("h2", {}, "Do not translate"),
+    areaField("dnt-list", "Do-not-translate list", "workflow.dnt", state.workflow.dnt, "One item per line. Put part codes, SKUs, model numbers, silkscreen labels, and error codes here when they must stay as printed."),
+    el("h2", {}, "Check a draft"),
+    areaField("draft-text", "Paste an English paragraph", "workflow.draft", state.workflow.draft, "The check looks for do-not-use wording, do-not-translate items, and placeholders. It does not send the paragraph anywhere."),
+    el("button", { type: "button", "data-action": "check-draft" }, "Check this paragraph"),
+    el("div", { id: "draft-results", "aria-live": "polite" }),
+    el("h2", {}, "Change log"),
+    logs,
+    el("button", { type: "button", id: "add-log", "data-action": "add-log" }, "Add a change-log row"),
+    el("h2", {}, "Pilot"),
+    el("p", {}, "Test the rules on one or two real manuals. Log the edge cases. Drop a rule that slows the draft and does not make it clearer."),
+    textField("pilot-1", "Pilot manual 1", "workflow.pilot1", state.workflow.pilot1),
+    textField("pilot-2", "Pilot manual 2", "workflow.pilot2", state.workflow.pilot2),
+    areaField("edge-cases", "Edge cases", "workflow.edgeCases", state.workflow.edgeCases),
+    areaField("dropped-rules", "Rules dropped", "workflow.droppedRules", state.workflow.droppedRules, "Say which rule you dropped and why it did not help."),
+    confirmBox("workflow", "I have recorded the workflow."),
+    stepNav(),
+  ];
+}
+
+function renderChecks() {
+  const fs = el("fieldset");
+  fs.append(el("legend", {}, "Checks to run on a draft"));
+  for (const check of state.workflow.checks) {
+    const id = "qa-" + check.id;
+    const input = el("input", { type: "checkbox", id, checked: check.on });
+    input.dataset.check = check.id;
+    fs.append(el("label", { class: "check", for: id }, input, el("span", {}, check.label)));
+  }
+  return fs;
+}
+
+function renderLog(row) {
+  const fs = el("fieldset", { class: "card" });
+  fs.dataset.id = row.id;
+  fs.append(el("legend", {}, "Change-log row"));
+  fs.append(boundInput("workflow.changelog", row, "englishRevision", "English revision", {}));
+  fs.append(boundInput("workflow.changelog", row, "date", "Date", { type: "date" }));
+  fs.append(boundInput("workflow.changelog", row, "chineseRevision", "Chinese revision", {}));
+  fs.append(boundInput("workflow.changelog", row, "machineModel", "Machine model", {}));
+  fs.append(boundInput("workflow.changelog", row, "change", "What changed", { area: true }));
+  fs.append(boundInput("workflow.changelog", row, "who", "Who", { autocomplete: "name" }));
+  fs.append(el("button", { type: "button", "data-action": "delete-log", "data-id": row.id }, "Delete row"));
+  return fs;
+}
+
+function boundInput(list, row, field, labelText, opts) {
+  const id = field + "-" + row.id;
+  const control = opts.area
+    ? el("textarea", { id, value: row[field] || "" })
+    : el("input", { id, type: opts.type || "text", value: row[field] || "", autocomplete: opts.autocomplete || null });
+  control.dataset.list = list;
+  control.dataset.row = row.id;
+  control.dataset.field = field;
+  if (opts.lang) control.lang = opts.lang;
+  return fieldBlock(id, labelText, control, opts.hint);
+}
+
+function renderReview() {
+  const checks = autoChecks();
+  const open = checks.filter((item) => !item.ok).length;
+  const list = el("ul", { class: "checklist" });
+  for (const item of checks) {
+    list.append(el("li", {}, el("span", { class: "check-word" }, item.ok ? "Recorded. " : "Still open. "), item.label));
+  }
+  const manual = el("fieldset", { class: "choices" });
+  manual.append(el("legend", {}, "Checks you mark yourself"));
+  for (const [key, labelText] of MANUAL_CHECKS) {
+    const id = "manual-" + key;
+    const input = el("input", { type: "checkbox", id, checked: Boolean(state.review.manual[key]) });
+    input.dataset.review = key;
+    manual.append(el("label", { class: "choice", for: id }, input, el("span", {}, labelText)));
+  }
+  const exports = el("div", { class: "export-bar" });
+  exports.append(
+    el("button", { type: "button", class: "primary", "data-action": "export-md" }, "Export the stylebook (Markdown)"),
+    el("button", { type: "button", "data-action": "export-csv" }, "Export the termbase (CSV)"),
+    el("button", { type: "button", "data-action": "export-json" }, "Export the project file (JSON)"),
+    el("button", { type: "button", "data-action": "export-text" }, "Export extracted text"),
+  );
+  return [
+    stepTitle("Review and export"),
+    el("p", {}, "Check the gaps. Then export the stylebook and the termbase. Export a project file if the work might move to another laptop."),
+    banner("Moving this file", "This browser saves the project for this file in this folder. If you move the HTML file, the save may not follow it. The project file can be imported on another laptop. The PDF itself is not inside the project file. Copy the PDF separately."),
+    el("h2", {}, "Records"),
+    el("p", {}, open + (open === 1 ? " item is" : " items are") + " still open. You can export with items open. The stylebook will show the gaps."),
+    list,
+    el("h2", {}, "Rules in this project"),
+    ruleSummary(),
+    manual,
+    areaField("review-notes", "Review notes", "review.notes", state.review.notes),
+    el("h2", {}, "Export"),
+    el("p", {}, "The stylebook is the readable rule set. The termbase is the table. The project file is the backup you can import later. None of these files is uploaded."),
+    exports,
+    el("p", {}, el("button", { type: "button", class: "danger", "data-action": "clear-project" }, "Clear this project")),
+    stepNav(),
+  ];
+}
+
+function ruleSummary() {
+  const dl = el("dl", { class: "summary" });
+  const pairs = [
+    ["Machine model", state.source.machineModel],
+    ["Chinese revision", state.source.chineseRevision],
+    ["English revision", state.foundation.englishRevision],
+    ["Part codes", partCodeSentence()],
+    ["Acronyms", acronymSentence()],
+    ["Chinese in parentheses", bilingualSentence()],
+    ["Units", customarySentence()],
+    ["Diagrams", diagramSentence()],
+    ["Terminology owner", state.workflow.terminologyOwner],
+    ["Engineering reviewer", state.workflow.engineeringReviewer],
+  ];
+  for (const [labelText, value] of pairs) dl.append(el("dt", {}, labelText), el("dd", {}, String(value || "").trim() || "(not recorded)"));
+  return dl;
+}
+
+function autoChecks() {
+  const projectTerms = state.terms.rows.filter((row) => !row.example && (row.zh.trim() || row.en.trim()));
+  return [
+    checkItem("PDF file name", state.source.fileName.trim()),
+    checkItem("Selectable text or scan recorded", state.source.textKind),
+    checkItem("Page count", state.source.pageCount.trim()),
+    checkItem("Client", state.foundation.client.trim()),
+    checkItem("Machine model", state.source.machineModel.trim()),
+    checkItem("Chinese revision", state.source.chineseRevision.trim()),
+    checkItem("English revision", state.foundation.englishRevision.trim()),
+    checkItem("At least one reader", state.foundation.readers.length > 0),
+    checkItem("At least one scope", state.foundation.scopes.length > 0),
+    checkItem("Example rows reviewed", state.terms.examplesReviewed),
+    checkItem("At least one project term", projectTerms.length > 0),
+    checkItem("Thread sizes and part specs will not be converted", state.numbers.threadAck),
+    checkItem("Signal words are chosen by the harm", state.safety.harmMapAck),
+    checkItem("No safety claim will be added or dropped in silence", state.safety.noSilentAck),
+    checkItem("Plant lockout wording", state.safety.lockoutWording.trim()),
+    checkItem("Terminology owner", state.workflow.terminologyOwner.trim()),
+    checkItem("Engineering reviewer", state.workflow.engineeringReviewer.trim()),
+    checkItem("Change-log row", state.workflow.changelog.length > 0),
+  ];
+}
+
+function checkItem(labelText, value) {
+  return { label: labelText, ok: typeof value === "boolean" ? value : Boolean(value) };
+}
+
+function partCodeSentence() {
+  if (state.terms.partCodeRule === "gloss") return "Leave part codes, SKUs, model numbers, silkscreen labels, and error codes untranslated. When the reader needs it, add a short English gloss after the code. Do not replace the code with the gloss.";
+  return "Leave part codes, SKUs, model numbers, silkscreen labels, and error codes untranslated. Do not add a gloss.";
+}
+
+function acronymSentence() {
+  if (state.terms.acronymRule === "no-expand") return "Do not expand acronyms. Use the short form only.";
+  if (state.terms.acronymRule === "custom") return state.terms.acronymCustom.trim() || "Custom acronym rule: (not written yet).";
+  return "Expand an acronym on first use in each manual, then use the short form. Example: variable-frequency drive (VFD).";
+}
+
+function bilingualSentence() {
+  if (state.terms.bilingual === "none") return "Do not put Chinese in parentheses.";
+  if (state.terms.bilingual === "first-use") return "On first use of an approved term, add the Chinese in parentheses.";
+  if (state.terms.bilingual === "custom") return state.terms.bilingualCustom.trim() || "Custom bilingual rule: (not written yet).";
+  return "Add Chinese in parentheses only for a word that still appears on the machine, the HMI, or a label. Example: feed hopper (进料斗).";
+}
+
+function diagramSentence() {
+  if (state.layout.diagramMethod === "overlay") return "Place an English overlay and keep the artwork.";
+  if (state.layout.diagramMethod === "legend") return "Leave the Chinese on the figure and add a numbered legend.";
+  return "Replace the words in the vector artwork when the file is editable.";
+}
+
+function readerLabels() {
+  const labels = READERS.filter(([id]) => state.foundation.readers.includes(id) && id !== "other").map(([, labelText]) => labelText);
+  if (state.foundation.readers.includes("other")) labels.push(state.foundation.readerOther.trim() || "Other");
+  return labels;
+}
+
+function scopeLabels() {
+  const labels = SCOPES.filter(([id]) => state.foundation.scopes.includes(id) && id !== "other").map(([, labelText]) => labelText);
+  if (state.foundation.scopes.includes("other")) labels.push(state.foundation.scopeOther.trim() || "Other");
+  return labels;
+}
+
+function textKindLabel(kind) {
+  if (kind === "selectable") return "Selectable text";
+  if (kind === "scanned") return "Scanned images";
+  if (kind === "mixed") return "Mixed: some selectable text, some scans";
+  if (kind === "unknown") return "Not sure yet";
+  return "";
+}
+
+function safeMd(text) {
+  return String(text ?? "").replace(/^(\s*)#/gm, "$1\\#");
+}
+
+function mdField(labelText, value) {
+  const text = String(value ?? "").trim();
+  if (!text) return "- " + labelText + ": (not recorded)";
+  if (!text.includes("\n")) return "- " + labelText + ": " + text;
+  return "- " + labelText + ":\n\n" + text.split(/\r?\n/).map((line) => "> " + line).join("\n");
+}
+
+function mdCell(value) {
+  const text = String(value ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim();
+  return text || " ";
+}
+
+function proseDate(iso) {
+  if (!iso) return "";
+  const parts = iso.split("-");
+  if (parts.length !== 3) return iso;
+  const month = MONTHS[Number(parts[1]) - 1];
+  if (!month) return iso;
+  return month + " " + Number(parts[2]) + ", " + parts[0] + " (" + iso + ")";
+}
+
+function buildStylebook() {
+  const exported = new Date();
+  const iso = todayFrom(exported);
+  const lines = [];
+  lines.push("# US English stylebook");
+  lines.push("");
+  lines.push("This stylebook is for manuals written in US English. The machines are industrial recycling equipment built in Shenzhen and used by an American industry. The readers are field technicians and maintenance engineers, unless this project names someone else.");
+  lines.push("");
+  lines.push("Exported: " + MONTHS[exported.getMonth()] + " " + exported.getDate() + ", " + exported.getFullYear() + " (" + iso + ")");
+  lines.push("");
+  lines.push("## 1. Project");
+  lines.push("");
+  lines.push(mdField("Client", state.foundation.client));
+  lines.push(mdField("Machine model", state.source.machineModel));
+  lines.push(mdField("Chinese source revision", state.source.chineseRevision));
+  lines.push(mdField("English revision", state.foundation.englishRevision));
+  lines.push(mdField("Readers", readerLabels().join(", ")));
+  lines.push(mdField("Scope", scopeLabels().join(", ")));
+  if (state.foundation.scopeNotes.trim()) lines.push(mdField("Scope notes", state.foundation.scopeNotes));
+  lines.push("");
+  lines.push("The English revision above is tied to this machine model and this Chinese source revision. If either changes, issue a new English revision and add a change-log row.");
+  lines.push("");
+  lines.push("English: US English. Spelling examples: color, labeled, center, toward, gray. Use the serial comma.");
+  lines.push("");
+  lines.push("## 2. Source PDF");
+  lines.push("");
+  lines.push(mdField("File name", state.source.fileName));
+  lines.push(mdField("Page count", state.source.pageCount));
+  lines.push(mdField("Text", textKindLabel(state.source.textKind)));
+  if (state.source.extractMessage.trim()) lines.push(mdField("Reader note", state.source.extractMessage));
+  if (state.source.notes.trim()) lines.push(mdField("Notes", state.source.notes));
+  lines.push("");
+  lines.push("The original PDF is not embedded in this stylebook. If the PDF is a scan, the words were typed or pasted by the user. This app does not OCR scans and does not upload files.");
+  lines.push("");
+  lines.push("## 3. Standards");
+  lines.push("");
+  lines.push("Use these as the base references:");
+  lines.push("");
+  for (const [name, text] of STANDARDS) lines.push("- **" + name + ".** " + text);
+  lines.push("");
+  lines.push("## 4. Terminology");
+  lines.push("");
+  lines.push(partCodeSentence());
+  if (state.terms.glossNotes.trim()) lines.push("", safeMd(state.terms.glossNotes));
+  lines.push("", acronymSentence());
+  lines.push("", bilingualSentence());
+  lines.push("");
+  lines.push(mdField("HMI or control screen", state.terms.hmi));
+  lines.push(mdField("Alarm list", state.terms.alarms));
+  lines.push(mdField("Spare-parts list", state.terms.spareParts));
+  lines.push(mdField("Conflicts", state.terms.conflicts));
+  lines.push("");
+  lines.push("### Do not translate");
+  lines.push("");
+  const dnt = splitLines(state.workflow.dnt);
+  lines.push(dnt.length ? dnt.map((item) => "- " + item).join("\n") : "(none listed)");
+  lines.push("");
+  const projectRows = state.terms.rows.filter((row) => !row.example);
+  const exampleRows = state.terms.rows.filter((row) => row.example);
+  lines.push("### Project terms");
+  lines.push("");
+  lines.push(projectRows.length ? termTable(projectRows) : "(no project terms yet)");
+  lines.push("");
+  lines.push("### Example rows");
+  lines.push("");
+  lines.push("These rows are examples of ambiguous Chinese words. They are not a client glossary.");
+  lines.push("");
+  lines.push(exampleRows.length ? termTable(exampleRows) : "(no example rows)");
+  lines.push("");
+  lines.push("## 5. Numbers, units, and dates");
+  lines.push("");
+  for (const rule of numberRules()) lines.push("- " + rule);
+  if (state.numbers.notes.trim()) {
+    lines.push("");
+    lines.push(mdField("Exceptions", state.numbers.notes));
+  }
+  lines.push("");
+  lines.push("Sample: " + numberSampleText());
+  lines.push("");
+  lines.push("## 6. Safety");
+  lines.push("");
+  lines.push("Do not choose the signal word by translating 注意, 警告, 小心, or 危险. Choose it from the harm. If the source is unclear or omits a hazard, flag it. Do not add or drop a safety claim in silence.");
+  lines.push("");
+  for (const [word, , meaning] of SIGNALS) lines.push("- **" + word + ".** " + meaning);
+  lines.push("");
+  lines.push("A safety message states the hazard, how to avoid it, and the consequence if it is ignored.");
+  lines.push("");
+  lines.push("Use a direct imperative. Example: Disconnect power before removing the cover.");
+  lines.push("");
+  lines.push(mdField("Harm-based signal words acknowledged", state.safety.harmMapAck ? "Yes" : "Not yet"));
+  lines.push(mdField("No silent safety edits acknowledged", state.safety.noSilentAck ? "Yes" : "Not yet"));
+  lines.push(mdField("Plant lockout wording", state.safety.lockoutWording));
+  lines.push(mdField("Stored energy", state.safety.storedEnergyNotes));
+  if (state.safety.imperativeNotes.trim()) lines.push(mdField("Imperative notes", state.safety.imperativeNotes));
+  lines.push("");
+  lines.push("Lockout has to cover stored energy, not only the electrical disconnect. That includes hydraulic pressure, parts held by gravity, and springs.");
+  lines.push("");
+  lines.push("### Hazard flags");
+  lines.push("");
+  if (!state.safety.flags.length) lines.push("No hazards are flagged.");
+  else {
+    lines.push("| Page or location | What the source says or omits | Why it needs review |");
+    lines.push("| --- | --- | --- |");
+    for (const flag of state.safety.flags) lines.push("| " + [flag.page, flag.sourceText, flag.issue].map(mdCell).join(" | ") + " |");
+  }
+  lines.push("");
+  lines.push("## 7. Syntax");
+  lines.push("");
+  lines.push("Break a long noun stack into short steps led by a verb, or into bullets. One action per step.");
+  lines.push("");
+  lines.push(state.syntax.actorStyle === "role"
+    ? "Name the role when the actor could be confused. Example: The electrician disconnects power. Then you remove the cover."
+    : "Use a direct imperative when the reader acts. Example: Disconnect power before removing the cover.");
+  if (state.syntax.actorNotes.trim()) lines.push("", mdField("Exceptions", state.syntax.actorNotes));
+  lines.push("");
+  lines.push("### Clauses");
+  lines.push("");
+  lines.push("Warranty and disclaimer wording is not approved for a manual unless it is marked approved by the manufacturer or counsel.");
+  lines.push("");
+  for (const clause of state.syntax.clauses) {
+    lines.push("#### " + (clause.name.trim() || "Untitled clause"));
+    lines.push("");
+    lines.push("Kind: " + clause.kind);
+    lines.push("");
+    lines.push(clause.approved ? approvalLine(clause) : unapprovedLine(clause));
+    lines.push("");
+    lines.push(safeMd(clause.text.trim() || "(no wording)"));
+    lines.push("");
+  }
+  lines.push("## 8. Layout and graphics");
+  lines.push("");
+  lines.push(safeMd(state.layout.expansionNotes.trim() || DEFAULT_EXPANSION));
+  lines.push("");
+  lines.push(mdField("Callout character limit", state.layout.calloutLimit));
+  lines.push(mdField("Diagram labels", diagramSentence()));
+  if (state.layout.diagramNotes.trim()) lines.push(mdField("Diagram notes", state.layout.diagramNotes));
+  lines.push(mdField("Placeholders, commands, and markup", state.layout.protectPlaceholders ? "Do not translate. Keep %s, {id}, commands, and markup unchanged." : "The project turned off the do-not-translate rule for placeholders."));
+  if (state.layout.placeholderNotes.trim()) lines.push(mdField("Placeholder notes", state.layout.placeholderNotes));
+  lines.push("");
+  lines.push("## 9. Workflow");
+  lines.push("");
+  lines.push(mdField("Terminology owner", state.workflow.terminologyOwner));
+  lines.push(mdField("Engineering reviewer", state.workflow.engineeringReviewer));
+  lines.push("");
+  lines.push(safeMd(state.workflow.tmNotes.trim() || DEFAULT_TM));
+  lines.push("");
+  lines.push("### Checks in use");
+  lines.push("");
+  for (const check of state.workflow.checks) lines.push("- " + (check.on ? "On. " : "Off. ") + check.label);
+  lines.push("");
+  lines.push("### Change log");
+  lines.push("");
+  if (!state.workflow.changelog.length) lines.push("No change-log rows yet.");
+  else {
+    lines.push("| English revision | Date | Chinese revision | Machine model | What changed | Who |");
+    lines.push("| --- | --- | --- | --- | --- | --- |");
+    for (const row of state.workflow.changelog) {
+      lines.push("| " + [row.englishRevision, proseDate(row.date), row.chineseRevision, row.machineModel, row.change, row.who].map(mdCell).join(" | ") + " |");
+    }
+  }
+  lines.push("");
+  lines.push("### Pilot");
+  lines.push("");
+  lines.push(mdField("Pilot manual 1", state.workflow.pilot1));
+  lines.push(mdField("Pilot manual 2", state.workflow.pilot2));
+  lines.push(mdField("Edge cases", state.workflow.edgeCases));
+  lines.push(mdField("Rules dropped", state.workflow.droppedRules));
+  lines.push("");
+  lines.push("## 10. Review");
+  lines.push("");
+  for (const item of autoChecks()) lines.push("- [" + (item.ok ? "x" : " ") + "] " + item.label);
+  lines.push("");
+  for (const [key, labelText] of MANUAL_CHECKS) lines.push("- [" + (state.review.manual[key] ? "x" : " ") + "] " + labelText);
+  if (state.review.notes.trim()) {
+    lines.push("");
+    lines.push(mdField("Review notes", state.review.notes));
+  }
+  lines.push("");
+  lines.push("## Approval reminder");
+  lines.push("");
+  lines.push("Warranty and disclaimer wording in this stylebook is not for use in a manual until the manufacturer or counsel has approved it.");
+  lines.push("");
+  return lines.join("\n");
+}
+
+function todayFrom(date) {
+  return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+}
+
+function approvalLine(clause) {
+  if (clause.kind === "sign-off") return "Status: approved for this project.";
+  return "Status: marked approved by the manufacturer or counsel.";
+}
+
+function unapprovedLine(clause) {
+  if (clause.kind === "sign-off") return "Status: draft. Not approved for this project yet.";
+  return "Status: do not use until the manufacturer or counsel approves this wording.";
+}
+
+function termTable(rows) {
+  const lines = ["| Source (ZH) | Approved (EN) | Do not use | Context / notes |", "| --- | --- | --- | --- |"];
+  for (const row of rows) lines.push("| " + [row.zh, row.en, row.avoid, row.notes].map(mdCell).join(" | ") + " |");
+  return lines.join("\n");
+}
+
+function csvCell(value) {
+  let text = String(value ?? "");
+  if (/^[=+\-@]/.test(text)) text = "'" + text;
+  if (/[",\n\r]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
+  return text;
+}
+
+function buildTermCsv() {
+  const lines = ["Source (ZH),Approved (EN),Do Not Use,Context / Notes,Row type"];
+  for (const row of state.terms.rows) {
+    lines.push([row.zh, row.en, row.avoid, row.notes, row.example ? "Example" : "Project"].map(csvCell).join(","));
+  }
+  return lines.join("\r\n");
+}
+
+function slug(value) {
+  return String(value || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+}
+
+function downloadName(prefix, ext) {
+  return [prefix, slug(state.source.machineModel), slug(state.foundation.englishRevision)].filter(Boolean).join("-") + ext;
+}
+
+function download(filename, mime, content) {
+  const blob = new Blob([content], { type: mime + ";charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function exportMarkdown() {
+  download(downloadName("stylebook", ".md"), "text/markdown", "\uFEFF" + buildStylebook());
+}
+
+function exportCsv() {
+  download(downloadName("termbase", ".csv"), "text/csv", "\uFEFF" + buildTermCsv());
+}
+
+function exportJson() {
+  const copy = structuredClone(state);
+  copy.exportedAt = new Date().toISOString();
+  download(downloadName("manual-stylebook", ".json"), "application/json", JSON.stringify(copy, null, 2));
+}
+
+function exportText() {
+  if (!state.source.extractedText) {
+    setSaveStatus("There is no extracted text to download.");
+    return;
+  }
+  download(downloadName("extracted", ".txt"), "text/plain", "\uFEFF" + state.source.extractedText);
+}
+
+function splitLines(value) {
+  return String(value || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+}
+
+function splitList(value) {
+  return String(value || "").split(/[;\n]/).map((part) => part.trim()).filter(Boolean);
+}
+
+function includesTerm(haystack, term) {
+  if (!term) return false;
+  if (/^[A-Za-z0-9][A-Za-z0-9 \-]*$/.test(term)) {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\/* APP */");
+    return new RegExp("(?:^|[^A-Za-z0-9])" + escaped + "(?:[^A-Za-z0-9]|$)", "i").test(haystack);
+  }
+  return haystack.toLowerCase().includes(term.toLowerCase());
+}
+
+function checkDraft() {
+  const host = document.getElementById("draft-results");
+  if (!host) return;
+  const draft = state.workflow.draft || "";
+  host.replaceChildren();
+  if (!draft.trim()) {
+    host.append(el("p", {}, "Paste a paragraph first."));
+    return;
+  }
+  const found = [];
+  for (const row of state.terms.rows) {
+    for (const term of splitList(row.avoid)) {
+      if (includesTerm(draft, term)) found.push({ term, row });
+    }
+  }
+  if (found.length) {
+    host.append(el("h3", {}, "Do-not-use wording found"));
+    const ul = el("ul");
+    for (const hit of found) {
+      const li = el("li");
+      li.append(
+        document.createTextNode('"' + hit.term + '" is listed against '),
+        zh(hit.row.zh || "(no source term)"),
+        document.createTextNode(". Approved English: " + (hit.row.en || "(none)") + (hit.row.example ? " (example row)." : ".")),
+      );
+      ul.append(li);
+    }
+    host.append(ul);
+  } else host.append(el("p", {}, "No do-not-use wording from the termbase was found in this paragraph."));
+  const dnt = splitLines(state.workflow.dnt);
+  if (dnt.length) {
+    host.append(el("h3", {}, "Do-not-translate list"));
+    const ul = el("ul");
+    for (const item of dnt) ul.append(el("li", {}, (draft.includes(item) ? "Appears unchanged: " : "Not in this paragraph: ") + item));
+    host.append(ul);
+    host.append(el("p", { class: "hint" }, "A missing code is fine when this paragraph is not about that code. If a code was translated, the original will be missing here."));
+  }
+  const placeholders = draft.match(/%[sdif]|\{[A-Za-z0-9_]+\}/g) || [];
+  if (placeholders.length) host.append(el("p", {}, "Placeholders to keep exactly as written: " + [...new Set(placeholders)].join(", ") + "."));
+  if (/\b(DANGER|WARNING|CAUTION|NOTICE)\b/.test(draft)) host.append(el("p", {}, "This paragraph uses a signal word. Check that it matches the harm, not the Chinese word."));
+}
+
+function updateTermCount() {
+  setText("term-count", termCountText());
+}
+
+function updateSample() {
+  setText("number-sample", numberSampleText());
+}
+
+function addRow(listPath, row, render, hostId) {
+  getPath(state, listPath).push(row);
+  const host = document.getElementById(hostId);
+  if (host) {
+    const node = render(row);
+    host.append(node);
+    const focus = node.querySelector("input, textarea");
+    if (focus) focus.focus();
+  }
+  scheduleSave();
+}
+
+function deleteRow(listPath, id, focusId) {
+  const list = getPath(state, listPath);
+  const index = list.findIndex((item) => item.id === id);
+  if (index >= 0) list.splice(index, 1);
+  const node = document.querySelector('[data-id="' + CSS.escape(id) + '"]');
+  if (node) node.remove();
+  scheduleSave();
+  const focus = document.getElementById(focusId);
+  if (focus) focus.focus();
+}
+
+function addTerm() {
+  addRow("terms.rows", { id: crypto.randomUUID(), example: false, zh: "", en: "", avoid: "", notes: "" }, renderTermRow, "term-body");
+  updateTermCount();
+}
+
+function promoteTerm(id) {
+  const row = state.terms.rows.find((item) => item.id === id);
+  if (!row) return;
+  row.example = false;
+  const tr = document.querySelector('tr[data-id="' + CSS.escape(id) + '"]');
+  if (tr) {
+    tr.classList.remove("example");
+    const badge = tr.querySelector("[data-badge]");
+    if (badge) badge.textContent = "Project term";
+    const promote = tr.querySelector('[data-action="promote-term"]');
+    if (promote) promote.remove();
+  }
+  updateTermCount();
+  scheduleSave();
+}
+
+function stepStatus(id) {
+  if (id === "review") {
+    const started = Object.values(state.review.manual).some(Boolean) || state.review.notes.trim();
+    return started ? "Started" : "Open";
+  }
+  return state.stepConfirmed[id] ? "Filled" : "Open";
+}
+
+function renderNav() {
+  const list = document.getElementById("step-list");
+  list.replaceChildren();
+  STEPS.forEach((step, index) => {
+    const button = el("button", { type: "button" });
+    button.dataset.action = "goto";
+    button.dataset.step = step.id;
+    if (step.id === currentStep) button.setAttribute("aria-current", "step");
+    button.append(el("span", { class: "step-num" }, String(index + 1)), el("span", { class: "step-name" }, step.label), el("span", { class: "step-status" }, stepStatus(step.id)));
+    list.append(el("li", {}, button));
+  });
+  const filled = STEPS.filter((step) => step.id !== "review" && state.stepConfirmed[step.id]).length;
+  setText("progress-text", "Filled " + filled + " of 8");
+}
+
+function renderStep() {
+  const step = STEPS.find((item) => item.id === currentStep) || STEPS[0];
+  document.title = step.label + " — US English Manual Stylebook";
+  const renderers = {
+    source: renderSource,
+    foundation: renderFoundation,
+    terms: renderTerms,
+    numbers: renderNumbers,
+    safety: renderSafety,
+    syntax: renderSyntax,
+    layout: renderLayout,
+    workflow: renderWorkflow,
+    review: renderReview,
+  };
+  const nodes = renderers[step.id]().filter(Boolean);
+  document.getElementById("step-body").replaceChildren(...nodes);
+}
+
+function setStep(id, focus) {
+  if (!STEPS.some((step) => step.id === id)) id = "source";
+  currentStep = id;
+  const url = "#" + id;
+  if (!navReady) {
+    history.replaceState({ step: id }, "", url);
+    navReady = true;
+  } else if (location.hash !== url) history.pushState({ step: id }, "", url);
+  renderNav();
+  renderStep();
+  syncChrome();
+  if (focus) {
+    const heading = document.getElementById("step-title");
+    if (heading) heading.focus();
+  }
+}
+
+function syncChrome() {
+  setText("pdf-panel-file", state.source.fileName.trim() || "No file name yet");
+}
+
+function onField(event) {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement)) return;
+  if (target.type === "file") {
+    if (event.type !== "change" || !target.files || !target.files[0]) return;
+    const file = target.files[0];
+    target.value = "";
+    void handlePdfFile(file);
+    return;
+  }
+  if (target.dataset.list && target.dataset.row && target.dataset.field) {
+    const list = getPath(state, target.dataset.list);
+    const row = list.find((item) => item.id === target.dataset.row);
+    if (!row) return;
+    row[target.dataset.field] = target.type === "checkbox" ? target.checked : target.value;
+    scheduleSave();
+    if (target.dataset.field === "kind" && target.dataset.list === "syntax.clauses" && currentStep === "syntax") renderStep();
+    return;
+  }
+  if (target.dataset.check) {
+    const item = state.workflow.checks.find((check) => check.id === target.dataset.check);
+    if (item) item.on = target.checked;
+    scheduleSave();
+    return;
+  }
+  if (target.dataset.group) {
+    const list = getPath(state, target.dataset.group);
+    const index = list.indexOf(target.value);
+    if (target.checked && index < 0) list.push(target.value);
+    if (!target.checked && index >= 0) list.splice(index, 1);
+    scheduleSave();
+    return;
+  }
+  if (target.dataset.review) {
+    state.review.manual[target.dataset.review] = target.checked;
+    scheduleSave();
+    renderNav();
+    return;
+  }
+  if (!target.dataset.path) return;
+  if (target.type === "checkbox") setPath(state, target.dataset.path, target.checked);
+  else if (target.type === "radio") {
+    if (!target.checked) return;
+    setPath(state, target.dataset.path, target.value);
+  } else setPath(state, target.dataset.path, target.value);
+  if (target.dataset.path === "source.pageCount") state.source.pageCountTouched = true;
+  if (target.dataset.path === "source.textKind") state.source.textKindTouched = true;
+  scheduleSave();
+  if (target.dataset.path.startsWith("numbers.")) updateSample();
+  if (target.dataset.path.startsWith("stepConfirmed.") || target.dataset.path === "review.notes") renderNav();
+}
+
+function onClick(event) {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  const button = target.closest("[data-action]");
+  if (!button) return;
+  const action = button.dataset.action;
+  if (action === "goto") setStep(button.dataset.step, true);
+  else if (action === "next") moveStep(1);
+  else if (action === "prev") moveStep(-1);
+  else if (action === "add-term") addTerm();
+  else if (action === "delete-term") {
+    deleteRow("terms.rows", button.dataset.id, "add-term");
+    updateTermCount();
+  } else if (action === "promote-term") promoteTerm(button.dataset.id);
+  else if (action === "add-flag") addRow("safety.flags", { id: crypto.randomUUID(), page: "", sourceText: "", issue: "" }, renderFlag, "flag-list");
+  else if (action === "delete-flag") deleteRow("safety.flags", button.dataset.id, "add-flag");
+  else if (action === "add-clause") addRow("syntax.clauses", { id: crypto.randomUUID(), kind: "sign-off", name: "", text: "", approved: false }, renderClause, "clause-list");
+  else if (action === "delete-clause") deleteRow("syntax.clauses", button.dataset.id, "add-clause");
+  else if (action === "add-log") addLog();
+  else if (action === "delete-log") deleteRow("workflow.changelog", button.dataset.id, "add-log");
+  else if (action === "check-draft") checkDraft();
+  else if (action === "show-pdf") openPdfPanel("view");
+  else if (action === "close-pdf") closePdfPanel();
+  else if (action === "pdf-tab") setPdfTab(button.dataset.tab);
+  else if (action === "extract-again") extractAgain();
+  else if (action === "remove-pdf") void removePdf();
+  else if (action === "export-md") exportMarkdown();
+  else if (action === "export-csv") exportCsv();
+  else if (action === "export-json") exportJson();
+  else if (action === "export-text") exportText();
+  else if (action === "import") document.getElementById("import-input").click();
+  else if (action === "clear-project") void clearProject();
+}
+
+function moveStep(delta) {
+  const index = STEPS.findIndex((step) => step.id === currentStep);
+  const next = STEPS[index + delta];
+  if (next) setStep(next.id, true);
+}
+
+function addLog() {
+  addRow("workflow.changelog", {
+    id: crypto.randomUUID(),
+    englishRevision: state.foundation.englishRevision,
+    date: todayISO(),
+    chineseRevision: state.source.chineseRevision,
+    machineModel: state.source.machineModel,
+    change: "",
+    who: state.workflow.terminologyOwner,
+  }, renderLog, "log-list");
+}
+
+async function askConfirm({ title, body, confirmLabel }) {
+  const dialog = document.getElementById("confirm-dialog");
+  if (dialog.open) return false;
+  document.getElementById("confirm-title").textContent = title;
+  document.getElementById("confirm-body").textContent = body;
+  document.getElementById("confirm-ok").textContent = confirmLabel || "Confirm";
+  const previous = document.activeElement;
+  const { promise, resolve } = Promise.withResolvers();
+  dialog.addEventListener("close", () => {
+    resolve(dialog.returnValue === "confirm");
+    if (previous instanceof HTMLElement) previous.focus();
+  }, { once: true });
+  dialog.showModal();
+  return promise;
+}
+
+async function handlePdfFile(file) {
+  if (!file) return;
+  const head = new TextDecoder().decode(await file.slice(0, 8).arrayBuffer());
+  if (!head.includes("%PDF")) {
+    state.source.extractMessage = "That file is not a PDF. Record the file name if you need to, then attach the PDF itself.";
+    if (currentStep !== "source") setStep("source", false);
+    else setText("extract-status", state.source.extractMessage);
+    return;
+  }
+  state.source.fileName = file.name;
+  state.source.lastAttachedName = file.name;
+  state.source.sizeBytes = file.size;
+  state.source.pdfMismatch = false;
+  const nameInput = document.getElementById("file-name");
+  if (nameInput) nameInput.value = file.name;
+  pdfBlob = file;
+  revokePdfUrl();
+  try {
+    await idbSet("source-pdf", { blob: file, fileName: file.name, type: file.type || "application/pdf", storedAt: new Date().toISOString() });
+    state.source.storedInBrowser = true;
+  } catch {
+    state.source.storedInBrowser = false;
+    state.source.extractMessage = "This browser could not store a copy of the PDF. You can still read it until you reload. Keep the file and attach it again next time.";
+  }
+  setText("pdf-meta", pdfMetaText());
+  syncChrome();
+  scheduleSave();
+  if (currentStep !== "source") setStep("source", false);
+  else setText("pdf-meta", pdfMetaText());
+  await runExtract(file);
+}
+
+function extractAgain() {
+  if (!pdfBlob) {
+    setText("extract-status", "Attach the PDF first.");
+    return;
+  }
+  void runExtract(pdfBlob);
+}
+
+async function runExtract(file) {
+  const token = ++extractToken;
+  setText("extract-status", "Reading the PDF…");
+  let buffer;
+  try {
+    buffer = await file.arrayBuffer();
+  } catch {
+    if (token === extractToken) setText("extract-status", "This browser could not read that file.");
+    return;
+  }
+  try {
+    const result = await extractPdfDocument(buffer, (page, total) => {
+      if (token === extractToken) setText("extract-status", "Reading page " + page + " of " + total + "…");
+    });
+    if (token !== extractToken) return;
+    applyExtract(result);
+  } catch {
+    if (token === extractToken) setText("extract-status", "This app could not read that PDF. You can continue. Type or paste the terms you find. Nothing was uploaded.");
+  }
+}
+
+function applyExtract(result) {
+  state.source.extractMessage = result.message || "";
+  state.source.charCount = result.charCount || 0;
+  state.source.warnings = result.warnings || [];
+  state.source.extractedText = result.text || "";
+  state.source.textKindDetected = result.kind || "";
+  if (!state.source.textKindTouched) {
+    const map = { selectable: "selectable", scanned: "scanned", mixed: "mixed" };
+    state.source.textKind = map[result.kind] || "unknown";
+  }
+  if (typeof result.pageCount === "number" && result.pageCount > 0) {
+    const current = String(state.source.pageCount || "");
+    const previous = state.source.pageCountDetected == null ? "" : String(state.source.pageCountDetected);
+    if (!state.source.pageCountTouched || current === "" || current === previous) state.source.pageCount = String(result.pageCount);
+    state.source.pageCountDetected = result.pageCount;
+  }
+  const selected = document.querySelector('input[name="textKind"][value="' + state.source.textKind + '"]');
+  if (selected) selected.checked = true;
+  const page = document.getElementById("page-count");
+  if (page && document.activeElement !== page) page.value = state.source.pageCount;
+  setText("extract-status", state.source.extractMessage);
+  setText("extract-extra", extractExtraText());
+  setText("pdf-meta", pdfMetaText());
+  refreshTextPanel();
+  idbSet("extracted-text", { text: state.source.extractedText, storedAt: new Date().toISOString() }).catch(() => {});
+  scheduleSave();
+}
+
+async function removePdf() {
+  const ok = await askConfirm({
+    title: "Remove the stored PDF?",
+    body: "This removes the PDF copy and the extracted text from this browser. The file name and your notes stay. Nothing is uploaded.",
+    confirmLabel: "Remove PDF",
+  });
+  if (!ok) return;
+  pdfBlob = null;
+  revokePdfUrl();
+  state.source.storedInBrowser = false;
+  state.source.sizeBytes = null;
+  state.source.extractedText = "";
+  state.source.extractMessage = "";
+  state.source.charCount = null;
+  state.source.textKindDetected = "";
+  state.source.pageCountDetected = null;
+  state.source.pdfMismatch = false;
+  state.source.warnings = [];
+  await idbDelete("source-pdf").catch(() => {});
+  await idbDelete("extracted-text").catch(() => {});
+  persistNow();
+  refreshTextPanel();
+  const view = document.getElementById("panel-view");
+  if (view) view.replaceChildren(el("p", {}, "No PDF is stored in this browser."));
+  if (currentStep === "source") renderStep();
+  setSaveStatus("PDF copy removed. Saved in this browser.");
+}
+
+async function clearProject() {
+  const ok = await askConfirm({
+    title: "Clear this project?",
+    body: "This deletes the stylebook saved in this browser, the stored PDF, and the extracted text. Export a project file first if you need a backup.",
+    confirmLabel: "Clear project",
+  });
+  if (!ok) return;
+  state = defaultState();
+  pdfBlob = null;
+  revokePdfUrl();
+  closePdfPanel();
+  try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore quota or private mode */ }
+  await idbDelete("source-pdf").catch(() => {});
+  await idbDelete("extracted-text").catch(() => {});
+  persistNow();
+  navReady = false;
+  setStep("source", true);
+  setSaveStatus("Cleared. A new project is saved in this browser.");
+}
+
+async function importProject(file) {
+  let data;
+  try {
+    data = JSON.parse(await file.text());
+  } catch {
+    setSaveStatus("That file is not a project file this app can read.");
+    return;
+  }
+  if (!data || data.app !== "us-manual-stylebook") {
+    setSaveStatus("That file is not a US English Manual Stylebook project.");
+    return;
+  }
+  if (data.version !== 1) {
+    setSaveStatus("That project file is from a different version of this app.");
+    return;
+  }
+  const next = normalize(data);
+  const storedName = state.source.lastAttachedName || "";
+  const ok = await askConfirm({
+    title: "Replace the project in this browser?",
+    body: "This replaces the stylebook saved in this browser. Export a project file first if you need a backup.\n\nThe stored PDF stays on this computer.\n\nIncoming PDF name: " + (next.source.fileName || "(none)"),
+    confirmLabel: "Replace project",
+  });
+  if (!ok) return;
+  const hadPdf = Boolean(pdfBlob);
+  state = next;
+  if (hadPdf) {
+    state.source.storedInBrowser = true;
+    if (storedName && state.source.fileName && storedName !== state.source.fileName) state.source.pdfMismatch = true;
+  }
+  if (state.source.extractedText) idbSet("extracted-text", { text: state.source.extractedText, storedAt: new Date().toISOString() }).catch(() => {});
+  persistNow();
+  navReady = false;
+  setStep(currentStep, false);
+  setSaveStatus("Project file imported. Saved in this browser.");
+}
+
+function revokePdfUrl() {
+  if (!pdfUrl) return;
+  URL.revokeObjectURL(pdfUrl);
+  pdfUrl = "";
+}
+
+function openPdfPanel(tab) {
+  document.getElementById("pdf-panel").hidden = false;
+  document.getElementById("shell").classList.add("with-pdf");
+  setPdfTab(tab || "view");
+  syncChrome();
+}
+
+function closePdfPanel() {
+  document.getElementById("pdf-panel").hidden = true;
+  document.getElementById("shell").classList.remove("with-pdf");
+}
+
+function setPdfTab(tab) {
+  const showText = tab === "text";
+  document.getElementById("panel-view").hidden = showText;
+  document.getElementById("panel-text").hidden = !showText;
+  document.getElementById("show-pdf-view").setAttribute("aria-pressed", showText ? "false" : "true");
+  document.getElementById("show-text-view").setAttribute("aria-pressed", showText ? "true" : "false");
+  if (showText) refreshTextPanel();
+  else showPdfFrame();
+}
+
+function showPdfFrame() {
+  const host = document.getElementById("panel-view");
+  if (!pdfBlob) {
+    host.replaceChildren(el("p", {}, "No PDF is stored in this browser. Attach it on the Source PDF step."));
+    return;
+  }
+  if (!pdfUrl) pdfUrl = URL.createObjectURL(pdfBlob);
+  let frame = host.querySelector("iframe");
+  if (!frame) {
+    const open = el("button", { type: "button" }, "Open the PDF in a browser tab");
+    open.addEventListener("click", () => window.open(URL.createObjectURL(pdfBlob), "_blank"));
+    frame = document.createElement("iframe");
+    frame.title = "Chinese source PDF";
+    frame.width = "800";
+    frame.height = "1000";
+    host.replaceChildren(open, frame);
+  }
+  if (frame.getAttribute("src") !== pdfUrl) frame.src = pdfUrl;
+}
+
+function refreshTextPanel() {
+  const host = document.getElementById("extract-pre-host");
+  if (!host) return;
+  const text = state.source.extractedText || "";
+  host.replaceChildren();
+  if (!text) {
+    host.append(el("p", {}, state.source.extractMessage || "No text has been extracted."));
+    return;
+  }
+  if (text.length > 80000) {
+    host.append(el("p", {}, "The extract is long (" + text.length.toLocaleString("en-US") + " characters). Search above, or download the text file."));
+    return;
+  }
+  const pre = el("pre", { class: "extract", tabindex: "0", role: "region", "aria-label": "Extracted text" });
+  pre.append(el("code", {}, text));
+  host.append(pre);
+}
+
+function renderSearchResults(query) {
+  const host = document.getElementById("search-results");
+  host.replaceChildren();
+  const q = query.trim().toLowerCase();
+  if (!q) return;
+  const text = state.source.extractedText || "";
+  if (!text) {
+    host.append(el("p", {}, "No extracted text yet."));
+    return;
+  }
+  const hits = [];
+  for (const line of text.split("\n")) {
+    if (line.toLowerCase().includes(q)) {
+      hits.push(line);
+      if (hits.length === 80) break;
+    }
+  }
+  if (!hits.length) {
+    host.append(el("p", {}, "No matches in the extracted text."));
+    return;
+  }
+  const ul = el("ul");
+  for (const line of hits) {
+    const li = el("li");
+    li.append(highlight(line, q));
+    ul.append(li);
+  }
+  host.append(ul);
+  if (hits.length === 80) host.append(el("p", {}, "Showing the first 80 matches."));
+}
+
+function highlight(line, query) {
+  const frag = document.createDocumentFragment();
+  const lower = line.toLowerCase();
+  let index = 0;
+  while (index < line.length) {
+    const at = lower.indexOf(query, index);
+    if (at < 0) {
+      frag.append(document.createTextNode(line.slice(index)));
+      break;
+    }
+    if (at > index) frag.append(document.createTextNode(line.slice(index, at)));
+    frag.append(el("mark", {}, line.slice(at, at + query.length)));
+    index = at + query.length;
+  }
+  return frag;
+}
+
+function bindStatic() {
+  document.getElementById("main").addEventListener("input", onField);
+  document.getElementById("main").addEventListener("change", onField);
+  document.body.addEventListener("click", onClick);
+  document.getElementById("import-input").addEventListener("change", (event) => {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = "";
+    if (file) void importProject(file);
+  });
+  document.getElementById("text-search-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    renderSearchResults(document.getElementById("text-query").value);
+  });
+  const theme = document.getElementById("theme-choice");
+  theme.value = document.documentElement.getAttribute("data-theme") || "system";
+  theme.addEventListener("change", () => {
+    document.documentElement.setAttribute("data-theme", theme.value);
+    try { localStorage.setItem(THEME_KEY, theme.value); } catch { /* ignore */ }
+  });
+  window.addEventListener("dragover", (event) => event.preventDefault());
+  window.addEventListener("drop", (event) => {
+    event.preventDefault();
+    const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+    if (!file) return;
+    const name = file.name.toLowerCase();
+    if (name.endsWith(".json") || file.type === "application/json") void importProject(file);
+    else void handlePdfFile(file);
+  });
+  window.addEventListener("popstate", () => {
+    const id = location.hash.replace(/^#/, "");
+    currentStep = STEPS.some((step) => step.id === id) ? id : "source";
+    renderNav();
+    renderStep();
+    syncChrome();
+    const heading = document.getElementById("step-title");
+    if (heading) heading.focus();
+  });
+  window.addEventListener("beforeunload", () => {
+    if (saveTimer) persistNow();
+  });
+}
+
+async function restorePdf() {
+  try {
+    const record = await idbGet("source-pdf");
+    if (record && record.blob) {
+      pdfBlob = record.blob;
+      state.source.storedInBrowser = true;
+      if (state.source.sizeBytes == null) state.source.sizeBytes = pdfBlob.size;
+      if (!state.source.lastAttachedName && record.fileName) state.source.lastAttachedName = record.fileName;
+      if (record.fileName && state.source.fileName && record.fileName !== state.source.fileName) state.source.pdfMismatch = true;
+    } else state.source.storedInBrowser = false;
+    if (!state.source.extractedText) {
+      const saved = await idbGet("extracted-text");
+      if (saved && saved.text) state.source.extractedText = saved.text;
+    }
+  } catch {
+    state.source.storedInBrowser = false;
+  }
+  navReady = false;
+  setStep(currentStep, false);
+}
+
+function init() {
+  state = loadState();
+  bindStatic();
+  const hash = location.hash.replace(/^#/, "");
+  currentStep = STEPS.some((step) => step.id === hash) ? hash : "source";
+  if (state.updatedAt) setSaveStatus("Saved in this browser.");
+  restorePdf().catch(() => {
+    navReady = false;
+    setStep(currentStep, false);
+  });
+}
+
+if (typeof document !== "undefined") init();
+  </script>
+</body>
+</html>
